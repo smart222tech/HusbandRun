@@ -7,11 +7,11 @@
 :root{--ink:#17243a;--cream:#fff6df;--pink:#ef5275;--mint:#83d6bd;--gold:#ffc65c}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17243a;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:manipulation;user-select:none}
 #game{position:fixed;inset:0;width:100%;height:100%;display:block}
-#top{position:fixed;top:max(9px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:6px;z-index:3;flex-wrap:wrap;padding:0 8px}
+#top{display:none}
 .pill{border:2px solid var(--ink);border-radius:14px;background:var(--cream);color:var(--ink);font-weight:900;padding:8px 11px;font-size:clamp(13px,3.4vw,17px);box-shadow:0 3px 0 #111827}
 .pill.active{background:var(--gold);transform:translateY(1px);box-shadow:0 2px 0 #111827}
-#tools{position:fixed;right:9px;top:66px;display:flex;gap:6px;z-index:4}
-#tools button{font-size:13px;padding:7px 9px}
+#tools{position:fixed;right:10px;top:max(10px,env(safe-area-inset-top));display:flex;gap:8px;z-index:8;align-items:center}
+#tools button{font-size:13px;padding:8px 11px} #settingsBox{display:none;position:fixed;right:10px;top:58px;z-index:9;background:var(--cream);border:3px solid var(--ink);border-radius:16px;padding:10px;box-shadow:0 5px 0 #111827;min-width:170px} #settingsBox.open{display:grid;gap:8px} #settingsBox button{font-size:13px;padding:8px}
 #musicFile{display:none}
 #hud{position:fixed;left:10px;top:66px;z-index:2;color:#fff;background:#17243acc;border:2px solid #fff4;border-radius:12px;padding:7px 11px;font-weight:900;font-size:14px}
 #panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:86vh;overflow:auto;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:20px 18px;text-align:center;z-index:5;box-shadow:0 12px 0 #11182766}
@@ -21,32 +21,24 @@
 #start{background:var(--pink);color:white;border:3px solid var(--ink);border-radius:15px;padding:12px 30px;font-weight:1000;font-size:21px;box-shadow:0 5px 0 var(--ink);margin-top:9px}
 #hint{font-size:12px;opacity:.75;margin-top:12px}
 #panel .small{font-size:12px;opacity:.72}
-#status{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;color:white;background:#17243acc;border-radius:20px;padding:7px 13px;font-size:12px;font-weight:800;white-space:nowrap}
+#status{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;color:white;background:#17243acc;border-radius:20px;padding:7px 13px;font-size:12px;font-weight:800;white-space:nowrap} #feedback{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(.8);z-index:6;pointer-events:none;opacity:0;text-align:center;color:#fff;font-size:clamp(23px,6vw,36px);font-weight:1000;text-shadow:0 4px 0 #17243a,0 0 18px #17243a;white-space:pre-line} #feedback.show{animation:feedbackPop .95s ease-out} @keyframes feedbackPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(.9)}} #redFlash{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,#ff3636aa,#9b001dcc);opacity:0} #redFlash.show{animation:redPulse .75s ease-out} @keyframes redPulse{0%{opacity:0}18%{opacity:.9}50%{opacity:.55}100%{opacity:0}}
 @media(min-width:700px){#tools{top:72px}#hud{top:72px}}
 </style></head>
 <body>
 <canvas id="game"></canvas>
-<div id="top" aria-label="Language selection">
-<button class="pill active" data-lang="en">ENGLISH</button><button class="pill" data-lang="de">DEUTSCH</button><button class="pill" data-lang="ru">РУССКИЙ</button>
-</div>
-<div id="hud">SCORE 0 · BEST 0</div>
-<div id="tools">
-<button class="pill" id="music">♫ MUSIC ON</button>
-<button class="pill" id="upload">＋ MY MUSIC</button>
-<input id="musicFile" type="file" accept="audio/*">
-</div>
+<div id="hud">SCORE 0 · BEST 0</div><div id="tools"><button class="pill" id="music">♫</button><button class="pill" id="settings">⚙</button></div><div id="settingsBox"><button class="pill" id="upload">＋ MY MUSIC</button><button class="pill" id="closeSettings">CLOSE</button><input id="musicFile" type="file" accept="audio/*"></div>
 <div id="panel">
-<div class="hero">🏃‍♂️💨</div><h1>Husband, Run!</h1>
+<div class="hero">🏃‍♂️💨</div><h1>Husband, Run!</h1><div id="languageChoice" style="display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px 0 14px"><button class="pill active" data-lang="en">ENGLISH</button><button class="pill" data-lang="de">DEUTSCH</button><button class="pill" data-lang="ru">РУССКИЙ</button></div>
 <p>Run through the house! Jump over the things you love… and don't jump over the things your wife wants done.</p>
 <p>🍺 🎮 🛋️ — jump!<br>🗑️ 🍽️ 🧹 — keep running!</p>
 <button id="start">LET'S RUN!</button>
 <div id="hint">Tap the screen or press SPACE to jump.</div>
 </div>
-<div id="status">A chaotic little run through family life</div>
+<div id="status">A chaotic little run through family life</div><div id="feedback"></div><div id="redFlash"></div>
 <script>
 (function(){
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),panel=document.getElementById('panel'),hud=document.getElementById('hud'),statusEl=document.getElementById('status');
-const langButtons=[...document.querySelectorAll('[data-lang]')],musicBtn=document.getElementById('music'),fileInput=document.getElementById('musicFile');
+const langButtons=[...document.querySelectorAll('#languageChoice [data-lang]')],musicBtn=document.getElementById('music'),fileInput=document.getElementById('musicFile'),settingsBox=document.getElementById('settingsBox'),feedbackEl=document.getElementById('feedback'),redFlash=document.getElementById('redFlash');
 const L={
 en:{title:'Husband, Run!',intro:'Run through the house! Jump over the things you love… and don’t jump over the things your wife wants done.',rules:'🍺 🎮 🛋️ — jump!<br>🗑️ 🍽️ 🧹 — keep running!',start:'LET’S RUN!',hint:'Tap the screen or press SPACE to jump.',score:'SCORE',best:'BEST',music:'♫ MUSIC',on:'ON',off:'OFF',upload:'＋ MY MUSIC',loaded:'YOUR MUSIC LOADED',jump:'JUMP!',again:'RUN AGAIN',over:'OH NO!',beer:'The beer smashed! Your wife heard that!',trash:'You tripped over the mess!',bad:'Your wife caught you enjoying yourself!',good:'You skipped your chores!',slap:'WHAM! WIFE MODE ACTIVATED',status:'A chaotic little run through family life',pause:'TAP TO RUN',flowers:'Lovely flowers!',nice:'Nice save!',hit:'OUCH!',musicFile:'Choose a music file'},
 de:{title:'Husband, Run!',intro:'Renne durchs Haus! Spring über die Dinge, die du liebst … aber NICHT über die Dinge, die deine Frau erledigt haben will.',rules:'🍺 🎮 🛋️ — springen!<br>🗑️ 🍽️ 🧹 — weiterlaufen!',start:'LOS GEHT’S!',hint:'Tippe auf den Bildschirm oder drücke LEERTASTE.',score:'PUNKTE',best:'REKORD',music:'♫ MUSIK',on:'AN',off:'AUS',upload:'＋ EIGENE MUSIK',loaded:'DEINE MUSIK GELADEN',jump:'SPRUNG!',again:'NOCHMAL LAUFEN',over:'OH NEIN!',beer:'Das Bier ist zerbrochen! Deine Frau hat es gehört!',trash:'Du bist über das Chaos gestolpert!',bad:'Deine Frau hat dich beim Vergnügen erwischt!',good:'Du hast deine Pflichten übersprungen!',slap:'KLATSCH! FRAUEN-MODUS AKTIV',status:'Ein chaotischer Lauf durchs Familienleben',pause:'TIPPE ZUM WEITERLAUFEN',flowers:'Wunderschöne Blumen!',nice:'Gut gerettet!',hit:'AUA!',musicFile:'Musikdatei auswählen'},
@@ -74,28 +66,28 @@ if(kind==='beer'){noise(.22,.45,1500);tone(780,180,.28,'triangle',.22);for(let i
 if(kind==='trash'){noise(.24,.35,500);tone(115,45,.28,'sawtooth',.16);tone(500,120,.16,'square',.08,.12)}
 if(kind==='console'){tone(190,90,.16,'square',.14);tone(620,220,.23,'sawtooth',.1,.12)}
 if(kind==='wife'){noise(.16,.7,1800);tone(150,45,.3,'sawtooth',.4);noise(.12,.45,5000,.18);tone(800,200,.22,'triangle',.16,.22)}
-if(kind==='success'){tone(520,760,.13,'triangle',.12);tone(760,1040,.16,'triangle',.11,.12)}
+if(kind==='success'){tone(520,760,.13,'triangle',.12);tone(760,1040,.16,'triangle',.11,.12);tone(1040,1320,.22,'sine',.08,.24);noise(.22,.09,4200,.1)}\nif(kind==='applause'){for(let i=0;i<9;i++){noise(.07,.12,2600,i*.055);tone(500+Math.random()*450,260,.07,'triangle',.035,i*.055)}tone(660,880,.28,'sine',.08,.2)}
 if(kind==='flower'){tone(900,1300,.25,'sine',.07);tone(1200,1600,.3,'sine',.05,.12)}
 }
-function startMusic(){if(!musicOn)return;ensureAudio();if(!audio)return;if(musicMode==='file'&&customAudio){customAudio.play().catch(()=>{});return}if(musicTimer)return;musicStep=0;musicTimer=setInterval(()=>{if(!musicOn||state==='menu'||state==='over')return;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];const n=notes[musicStep%notes.length];tone(n,n*1.01,.22,'triangle',.025);if(musicStep%2===0)tone(n/2,n/2,.12,'sine',.035);musicStep++},260)}
+function startMusic(){if(!musicOn)return;ensureAudio();if(!audio)return;if(musicMode==='file'&&customAudio){customAudio.play().catch(()=>{});return}if(musicTimer)return;musicStep=0;const progression=[[130.81,164.81,196,246.94],[110,138.59,164.81,220],[98,123.47,146.83,196],[116.54,146.83,174.61,233.08]];musicTimer=setInterval(()=>{if(!musicOn||state==='menu'||state==='over')return;const bar=Math.floor(musicStep/8)%progression.length,notes=progression[bar],step=musicStep%8,n=notes[step%4];tone(n,n*.995,1.05,'sine',.026);tone(n*2,n*1.99,.48,'triangle',.012,.03);if(step===0){tone(notes[0]/2,notes[0]/2,.9,'sine',.07);tone(notes[0]/4,notes[0]/4,.65,'sine',.045);noise(.12,.035,180,.02)}else if(step===4){noise(.16,.045,700,.02);tone(n*.5,n*.48,.18,'triangle',.035)}else if(step%2===0)tone(n*3,n*2.98,.12,'sine',.012);musicStep++},420)}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(customAudio)customAudio.pause()}
 function toggleMusic(){musicOn=!musicOn;try{localStorage.setItem('husbandrun_music',String(musicOn))}catch(e){}if(musicOn)startMusic();else stopMusic();updateMusicButton()}
-function updateMusicButton(){musicBtn.textContent=tr('music')+' '+(musicOn?tr('on'):tr('off'));musicBtn.classList.toggle('active',musicOn)}
-musicBtn.addEventListener('click',()=>{ensureAudio();toggleMusic()});document.getElementById('upload').addEventListener('click',()=>fileInput.click());
+function updateMusicButton(){musicBtn.textContent='♫ '+(musicOn?'ON':'OFF');musicBtn.classList.toggle('active',musicOn)}
+musicBtn.addEventListener('click',()=>{ensureAudio();toggleMusic()});document.getElementById('settings').addEventListener('click',()=>settingsBox.classList.toggle('open'));document.getElementById('closeSettings').addEventListener('click',()=>settingsBox.classList.remove('open'));document.getElementById('upload').addEventListener('click',()=>fileInput.click());
 fileInput.addEventListener('change',()=>{const f=fileInput.files&&fileInput.files[0];if(!f)return;if(customAudio){customAudio.pause();URL.revokeObjectURL(customAudio.src)}customAudio=new Audio(URL.createObjectURL(f));customAudio.loop=true;musicMode='file';if(musicOn){stopMusic();customAudio.play().catch(()=>{})}statusEl.textContent=tr('loaded')+': '+f.name});
 updateMusicButton();
-function startGame(){ensureAudio();state='run';score=0;speed=300;spawn=.9;objects=[];particles=[];player.y=0;player.vy=0;player.stun=0;wife.active=false;panel.style.display='none';hud.style.display='block';statusEl.textContent=tr('status');if(musicOn)startMusic()}
+function startGame(){ensureAudio();settingsBox.classList.remove('open');state='run';score=0;speed=300;spawn=.9;objects=[];particles=[];player.y=0;player.vy=0;player.stun=0;wife.active=false;panel.style.display='none';hud.style.display='block';statusEl.textContent=tr('status');if(musicOn)startMusic()}
 document.getElementById('start').addEventListener('click',startGame);
 function jump(){if(state!=='run')return;if(player.y<=1){player.vy=850;sound('jump');burst(player.x+20,ground-20,8,'#fff1c1')}}
 canvas.addEventListener('pointerdown',jump);
 addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump()}});
 function burst(x,y,n,color,emoji){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*250,vy:-Math.random()*260-40,life:.45+Math.random()*.55,max:.9,size:4+Math.random()*9,color,emoji:emoji||null,rot:Math.random()*6})}
 function spawnObject(){const good=Math.random()<.43,list=good?GOOD:BAD,item=list[Math.floor(Math.random()*list.length)];objects.push({x:W+60,good,item,done:false,rot:0})}
-function gameOver(kind){if(state!=='run')return;state='hit';player.stun=0;wife.active=false;wife.x=W+100;sound(kind==='beer'?'beer':kind==='trash'?'trash':'wife');if(kind!=='beer'&&kind!=='trash')sound('wife');if(navigator.vibrate)try{navigator.vibrate([70,35,130])}catch(e){}if(score>best){best=score;try{localStorage.setItem('husbandrun_best',String(best))}catch(e){}}statusEl.textContent=tr('slap');burst(player.x+18,ground-90,18,'#ffde72','⭐')}
+function showFeedback(text,good){feedbackEl.textContent=text;feedbackEl.style.color=good?'#9dffd4':'#ffb1b1';feedbackEl.classList.remove('show');void feedbackEl.offsetWidth;feedbackEl.classList.add('show')}\nfunction gameOver(kind){if(state!=='run')return;player.stun=0;wife.active=false;wife.x=W+100;sound(kind==='beer'?'beer':kind==='trash'?'trash':'wife');if(kind!=='beer'&&kind!=='trash')sound('wife');if(navigator.vibrate)try{navigator.vibrate([70,35,130])}catch(e){}if(score>best){best=score;try{localStorage.setItem('husbandrun_best',String(best))}catch(e){}}redFlash.classList.remove('show');void redFlash.offsetWidth;redFlash.classList.add('show');showFeedback(kind==='beer'?'WRONG!  BEER!':'WRONG!  CHORES!',false);statusEl.textContent=tr('slap');burst(player.x+18,ground-90,24,'#ffde72','⭐')}
 function update(dt){
 time+=dt;if(state==='run'){speed=Math.min(520,speed+7*dt);spawn-=dt;if(spawn<=0){spawnObject();spawn= Math.max(.85,1.35-Math.min(.45,score*.008))+Math.random()*.45}
 player.run+=dt*speed*.045;player.vy-=2200*dt;player.y+=player.vy*dt;if(player.y<0){player.y=0;player.vy=0}
-for(const o of objects){o.x-=speed*dt;o.rot+=dt*2;if(!o.done&&o.x<player.x+40&&o.x>player.x-35){o.done=true;const airborne=player.y>48;if(o.good&&airborne){gameOver(o.item.kind==='flowers'?'wife':o.item.kind);break}if(!o.good&&!airborne){gameOver(o.item.kind==='beer'?'beer':o.item.kind==='trash'?'trash':'caught');break}score++;sound(o.item.kind==='flowers'?'flower':(!o.good&&o.item.kind==='beer'?'beerJump':(!o.good&&o.item.kind==='trash'?'trashJump':'success')));if(o.item.kind==='flowers'){burst(o.x,ground-40,20,'#ff91ba','🌸');statusEl.textContent=tr('flowers')}else{burst(o.x,ground-25,9,'#ffe49a');statusEl.textContent=tr('nice')}}}
+for(const o of objects){o.x-=speed*dt;o.rot+=dt*2;if(!o.done&&o.x<player.x+40&&o.x>player.x-35){o.done=true;const airborne=player.y>48;if(o.good&&airborne){gameOver(o.item.kind);break}if(!o.good&&!airborne){gameOver(o.item.kind==='beer'?'beer':o.item.kind==='trash'?'trash':'caught');break}score++;sound(o.item.kind==='flowers'?'flower':'success');if(o.good){sound('applause');showFeedback(o.item.kind==='flowers'?'🌸 FLOWERS!  +1':'GOOD JOB!  +1',true);burst(o.x,ground-40,20,'#ff91ba',o.item.kind==='flowers'?'🌸':'👏');statusEl.textContent=tr('flowers')}else{showFeedback(o.item.kind.toUpperCase()+' AVOIDED!  +1',true);burst(o.x,ground-25,15,'#9dffd4','✨');statusEl.textContent=tr('nice')}}}
 objects=objects.filter(o=>o.x>-80&&!o.done);
 }else if(state==='hit'){player.stun+=dt;wife.x=Math.max(player.x+15,wife.x-600*dt);if(player.stun>.8){burst(player.x+18,ground-110,2,'#ffdc62','⭐')}if(player.stun>2.1)finishGame()}
 for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=480*dt;p.life-=dt;p.rot+=dt*4}particles=particles.filter(p=>p.life>0);
@@ -142,26 +134,22 @@ ctx.restore();
 }
 function drawSlapHand(){
 if(state!=='hit')return;
-const t=player.stun;
-if(t<.12||t>1.05)return;
-const progress=t<.42?t/.42:1-(t-.42)/.63;
-const x=player.x+150-progress*135;
-const y=ground-112-Math.sin(Math.min(1,t/.42)*Math.PI)*24;
-ctx.save();ctx.translate(x,y);ctx.rotate(-.28+(t<.42?-.5:Math.min(.5,(t-.42)*1.4)));
-ctx.lineCap='round';ctx.lineJoin='round';
-// Oversized cartoon forearm and open palm sweep in from the right.
-ctx.strokeStyle='#d94c70';ctx.lineWidth=28;ctx.beginPath();ctx.moveTo(52,22);ctx.lineTo(17,5);ctx.stroke();
-ctx.fillStyle='#efbd96';ctx.strokeStyle='#9b604c';ctx.lineWidth=2.5;
-ctx.beginPath();ctx.roundRect(-20,-19,43,48,17);ctx.fill();ctx.stroke();
-for(let i=0;i<4;i++){const fx=-17+i*11;ctx.beginPath();ctx.roundRect(fx,-48+(i===0||i===3?8:0),9,34,5);ctx.fill();ctx.stroke()}
-ctx.beginPath();ctx.roundRect(17,-7,11,28,5);ctx.fill();ctx.stroke();
-ctx.restore();
-if(t>.28&&t<.58){ctx.save();ctx.translate(player.x+25,ground-128);ctx.fillStyle='#ffd95e';for(let i=0;i<8;i++){ctx.rotate(Math.PI/4);ctx.fillRect(22,0,10,3)}ctx.restore()}
+const t=player.stun;if(t<.06||t>1.18)return;
+const progress=t<.34?t/.34:Math.max(0,1-(t-.34)/.84);
+const x=player.x+205-progress*190,impact=Math.max(0,1-Math.abs(t-.34)/.15);
+const y=ground-112-Math.sin(Math.min(1,t/.34)*Math.PI)*32;
+ctx.save();ctx.translate(x,y);ctx.rotate(-.18-(t<.34?1.05:0)+impact*.28);ctx.scale(1.18,1.18);ctx.lineCap='round';ctx.lineJoin='round';
+ctx.strokeStyle='#d94c70';ctx.lineWidth=31;ctx.beginPath();ctx.moveTo(60,25);ctx.lineTo(17,5);ctx.stroke();
+ctx.fillStyle='#efbd96';ctx.strokeStyle='#874d40';ctx.lineWidth=3;
+ctx.beginPath();ctx.roundRect(-22,-20,48,53,18);ctx.fill();ctx.stroke();
+for(let i=0;i<4;i++){ctx.beginPath();ctx.roundRect(-20+i*12,-55+(i===0||i===3?8:0),10,39,5);ctx.fill();ctx.stroke()}
+ctx.beginPath();ctx.roundRect(18,-8,13,31,6);ctx.fill();ctx.stroke();ctx.restore();
+if(impact>.35){ctx.save();ctx.translate(player.x+25,ground-128);ctx.strokeStyle='#ffe16b';ctx.lineWidth=5;for(let i=0;i<10;i++){ctx.rotate(Math.PI/5);ctx.beginPath();ctx.moveTo(20,0);ctx.lineTo(42,0);ctx.stroke()}ctx.restore()}
 }
 function drawObjects(){for(const o of objects){ctx.save();ctx.translate(o.x,ground-22+Math.sin(o.rot*2)*3);ctx.rotate(Math.sin(o.rot)*.04);ctx.font='44px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.item.e,0,0);ctx.restore()}}
 function drawParticles(){for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);if(p.emoji){ctx.font='17px system-ui';ctx.fillText(p.emoji,p.x,p.y)}else{ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size*Math.max(.2,p.life),0,7);ctx.fill()}}ctx.globalAlpha=1}
-function draw(){ctx.clearRect(0,0,W,H);house();drawObjects();drawHusband();drawSlapHand();drawParticles();if(state==='hit'&&player.stun<1.3){ctx.fillStyle='#fff';ctx.font='1000 36px system-ui';ctx.textAlign='center';ctx.fillText(tr('hit'),W*.53,ground-190);ctx.font='1000 24px system-ui';ctx.fillStyle='#e53f5d';ctx.fillText(tr('slap'),W*.53,ground-155)}}
-function finishGame(){state='over';wife.active=false;stopMusic();panel.style.display='block';panel.innerHTML='<div class="hero">💥👩</div><h1>'+tr('over')+'</h1><p>'+tr('slap')+'</p><p><b>'+tr('score')+': '+score+'</b> · '+tr('best')+': '+best+'</p><button id="start">'+tr('again')+'</button><div id="hint">'+tr('hint')+'</div>';document.getElementById('start').addEventListener('click',startGame)}
+function draw(){ctx.clearRect(0,0,W,H);if(state==='hit'&&player.stun>.28&&player.stun<.52){ctx.save();ctx.translate((Math.random()-.5)*12,(Math.random()-.5)*8)}house();drawObjects();drawHusband();drawSlapHand();drawParticles();if(state==='hit'&&player.stun>.28&&player.stun<.52)ctx.restore();if(state==='hit'&&player.stun<1.3){ctx.fillStyle='#fff';ctx.font='1000 36px system-ui';ctx.textAlign='center';ctx.fillText(tr('hit'),W*.53,ground-190);ctx.font='1000 24px system-ui';ctx.fillStyle='#e53f5d';ctx.fillText(tr('slap'),W*.53,ground-155)}}
+function finishGame(){state='over';wife.active=false;stopMusic();panel.style.display='block';panel.innerHTML='<div class="hero">💥👋</div><h1>'+tr('over')+'</h1><p>'+tr('slap')+'</p><p><b>'+tr('score')+': '+score+'</b> · '+tr('best')+': '+best+'</p><div id="languageChoice" style="display:flex;justify-content:center;gap:7px;flex-wrap:wrap;margin:12px 0"><button class="pill" data-lang="en">ENGLISH</button><button class="pill" data-lang="de">DEUTSCH</button><button class="pill" data-lang="ru">РУССКИЙ</button></div><button id="start">'+tr('again')+'</button><div id="hint">'+tr('hint')+'</div>';langButtons.splice(0,langButtons.length,...panel.querySelectorAll('#languageChoice [data-lang]'));langButtons.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));document.getElementById('start').addEventListener('click',startGame)}
 function loop(ts){const dt=Math.min(.034,(ts-last)/1000||0);last=ts;if(state!=='menu')update(dt);draw();requestAnimationFrame(loop)}
 hud.style.display='none';requestAnimationFrame(loop);refreshPanel();updateMusicButton();
 })();
