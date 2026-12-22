@@ -1,92 +1,143 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Муж, беги!</title>
-<meta name="claude:search" content="Мультяшный раннер «Муж, беги!». Игрок прыгает через то, что не нравится жене, и забегает в домашние дела. За ошибку жена даёт подзатыльник.">
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#17243a"><title>Husband, Run!</title>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#8fd0c4;font-family:system-ui,sans-serif;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-canvas{position:fixed;inset:0;width:100%;height:100%}
-#m{position:fixed;left:16px;right:16px;top:50%;transform:translateY(-50%);max-width:360px;margin:auto;background:#fff8e7;color:#2b2140;border:4px solid #2b2140;border-radius:18px;padding:18px;text-align:center}
-h1{margin:0 0 8px;font-size:30px}p{margin:8px 0;line-height:1.4}
-button{font:700 20px system-ui,sans-serif;background:#e8456b;color:#fff;border:3px solid #2b2140;border-radius:12px;padding:12px 28px;margin-top:8px}
-</style></head><body>
-<canvas id="c"></canvas>
-<div id="m"><h1>Муж, беги!</h1>
-<p><b>Прыгай</b> через то, что жену бесит: пиво, приставку, баню с мужиками.</p>
-<p><b>Забегай</b> в то, что она любит: посуду, мусор, деньги для неё.</p>
-<p>Тап по экрану или пробел — прыжок.</p><button id="b">Побежали</button></div>
+:root{--ink:#17243a;--cream:#fff6df;--pink:#ef5275;--mint:#83d6bd;--gold:#ffc65c}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17243a;font-family:system-ui,-apple-system,Segoe UI,sans-serif;touch-action:manipulation;user-select:none}
+#game{position:fixed;inset:0;width:100%;height:100%;display:block}
+#top{position:fixed;top:max(9px,env(safe-area-inset-top));left:0;right:0;display:flex;justify-content:center;align-items:center;gap:6px;z-index:3;flex-wrap:wrap;padding:0 8px}
+.pill{border:2px solid var(--ink);border-radius:14px;background:var(--cream);color:var(--ink);font-weight:900;padding:8px 11px;font-size:clamp(13px,3.4vw,17px);box-shadow:0 3px 0 #111827}
+.pill.active{background:var(--gold);transform:translateY(1px);box-shadow:0 2px 0 #111827}
+#tools{position:fixed;right:9px;top:66px;display:flex;gap:6px;z-index:4}
+#tools button{font-size:13px;padding:7px 9px}
+#musicFile{display:none}
+#hud{position:fixed;left:10px;top:66px;z-index:2;color:#fff;background:#17243acc;border:2px solid #fff4;border-radius:12px;padding:7px 11px;font-weight:900;font-size:14px}
+#panel{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(92vw,440px);max-height:86vh;overflow:auto;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:24px;padding:20px 18px;text-align:center;z-index:5;box-shadow:0 12px 0 #11182766}
+#panel h1{font-size:clamp(30px,8vw,46px);line-height:1;margin:2px 0 10px;letter-spacing:-1.5px}
+#panel p{font-size:15px;line-height:1.45;margin:8px 0}
+#panel .hero{font-size:56px;line-height:1.2}
+#start{background:var(--pink);color:white;border:3px solid var(--ink);border-radius:15px;padding:12px 30px;font-weight:1000;font-size:21px;box-shadow:0 5px 0 var(--ink);margin-top:9px}
+#hint{font-size:12px;opacity:.75;margin-top:12px}
+#panel .small{font-size:12px;opacity:.72}
+#status{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;color:white;background:#17243acc;border-radius:20px;padding:7px 13px;font-size:12px;font-weight:800;white-space:nowrap}
+@media(min-width:700px){#tools{top:72px}#hud{top:72px}}
+</style></head>
+<body>
+<canvas id="game"></canvas>
+<div id="top" aria-label="Language selection">
+<button class="pill active" data-lang="en">ENGLISH</button><button class="pill" data-lang="de">DEUTSCH</button><button class="pill" data-lang="ru">РУССКИЙ</button>
+</div>
+<div id="hud">SCORE 0 · BEST 0</div>
+<div id="tools">
+<button class="pill" id="music">♫ MUSIC ON</button>
+<button class="pill" id="upload">＋ MY MUSIC</button>
+<input id="musicFile" type="file" accept="audio/*">
+</div>
+<div id="panel">
+<div class="hero">🏃‍♂️💨</div><h1>Husband, Run!</h1>
+<p>Run through the house! Jump over the things you love… and don't jump over the things your wife wants done.</p>
+<p>🍺 🎮 🛋️ — jump!<br>🗑️ 🍽️ 🧹 — keep running!</p>
+<button id="start">LET'S RUN!</button>
+<div id="hint">Tap the screen or press SPACE to jump.</div>
+</div>
+<div id="status">A chaotic little run through family life</div>
 <script>
-const c=document.getElementById('c'),g=c.getContext('2d'),m=document.getElementById('m');
-const BAD=[['🍺','Пиво'],['🎮','PlayStation'],['🧖‍♂️🧖','Баня с мужиками'],['🎣','Рыбалка'],['⚽','Футбол'],['🛋️','Диван']];
-const GOOD=[['🍽️','Посуда'],['🗑️','Мусор'],['💸','Деньги жене'],['🧹','Уборка'],['💐','Цветы жене'],['🧺','Стирка']];
-let W,H,G,s,st='menu',items=[],y,vy,speed,next,score,t=0,hit=0,why='',pop=null,ac,best=0,last=0;
-try{best=+localStorage.getItem('muzh')||0}catch(e){}
-function size(){const d=devicePixelRatio||1;s=Math.min(innerWidth/420,innerHeight/560);W=innerWidth/s;H=innerHeight/s;G=H*.72;c.width=innerWidth*d;c.height=innerHeight*d;g.setTransform(s*d,0,0,s*d,0,0)}
-addEventListener('resize',size);size();
-function tone(f,end,d,type,v,at){const o=ac.createOscillator(),a=ac.createGain(),n=ac.currentTime+(at||0);o.type=type;o.frequency.setValueAtTime(f,n);o.frequency.exponentialRampToValueAtTime(end,n+d);a.gain.setValueAtTime(v,n);a.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(a).connect(ac.destination);o.start(n);o.stop(n+d)}
-function noise(d,v,at,f){const b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/x.length,3);const n=ac.createBufferSource(),h=ac.createBiquadFilter(),a=ac.createGain();n.buffer=b;h.type='highpass';h.frequency.value=f;a.gain.value=v;n.connect(h).connect(a).connect(ac.destination);n.start(ac.currentTime+at)}
-function sfx(k){if(!ac)return;if(k=='slap'){noise(.18,1,0,900);tone(180,50,.25,'sine',.8);noise(.09,.7,.22,3000);noise(.12,.6,.3,2000)}else if(k=='ok'){tone(600,900,.12,'triangle',.25);tone(900,1300,.12,'triangle',.2,.09)}else tone(250,520,.15,'square',.08)}
-function start(){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}items=[];y=vy=score=hit=0;speed=230;next=200;pop=null;st='run';m.style.display='none'}
-function jump(){if(st=='run'&&y==0){vy=820;sfx('jump')}}
-document.getElementById('b').onclick=start;
-c.onpointerdown=jump;
-addEventListener('keydown',e=>{if(e.code=='Space'||e.code=='ArrowUp'){e.preventDefault();jump()}});
-function slap(reason){st='slap';why=reason;hit=0;sfx('slap');try{navigator.vibrate(200)}catch(e){}}
+(function(){
+const canvas=document.getElementById('game'),ctx=canvas.getContext('2d'),panel=document.getElementById('panel'),hud=document.getElementById('hud'),statusEl=document.getElementById('status');
+const langButtons=[...document.querySelectorAll('[data-lang]')],musicBtn=document.getElementById('music'),fileInput=document.getElementById('musicFile');
+const L={
+en:{title:'Husband, Run!',intro:'Run through the house! Jump over the things you love… and don’t jump over the things your wife wants done.',rules:'🍺 🎮 🛋️ — jump!<br>🗑️ 🍽️ 🧹 — keep running!',start:'LET’S RUN!',hint:'Tap the screen or press SPACE to jump.',score:'SCORE',best:'BEST',music:'♫ MUSIC',on:'ON',off:'OFF',upload:'＋ MY MUSIC',loaded:'YOUR MUSIC LOADED',jump:'JUMP!',again:'RUN AGAIN',over:'OH NO!',beer:'The beer smashed! Your wife heard that!',trash:'You tripped over the mess!',bad:'Your wife caught you enjoying yourself!',good:'You skipped your chores!',slap:'WHAM! WIFE MODE ACTIVATED',status:'A chaotic little run through family life',pause:'TAP TO RUN',flowers:'Lovely flowers!',nice:'Nice save!',hit:'OUCH!',musicFile:'Choose a music file'},
+de:{title:'Husband, Run!',intro:'Renne durchs Haus! Spring über die Dinge, die du liebst … aber NICHT über die Dinge, die deine Frau erledigt haben will.',rules:'🍺 🎮 🛋️ — springen!<br>🗑️ 🍽️ 🧹 — weiterlaufen!',start:'LOS GEHT’S!',hint:'Tippe auf den Bildschirm oder drücke LEERTASTE.',score:'PUNKTE',best:'REKORD',music:'♫ MUSIK',on:'AN',off:'AUS',upload:'＋ EIGENE MUSIK',loaded:'DEINE MUSIK GELADEN',jump:'SPRUNG!',again:'NOCHMAL LAUFEN',over:'OH NEIN!',beer:'Das Bier ist zerbrochen! Deine Frau hat es gehört!',trash:'Du bist über das Chaos gestolpert!',bad:'Deine Frau hat dich beim Vergnügen erwischt!',good:'Du hast deine Pflichten übersprungen!',slap:'KLATSCH! FRAUEN-MODUS AKTIV',status:'Ein chaotischer Lauf durchs Familienleben',pause:'TIPPE ZUM WEITERLAUFEN',flowers:'Wunderschöne Blumen!',nice:'Gut gerettet!',hit:'AUA!',musicFile:'Musikdatei auswählen'},
+ru:{title:'Муж, беги!',intro:'Беги по дому! Перепрыгивай то, что любишь… но не перепрыгивай то, что жена просит сделать.',rules:'🍺 🎮 🛋️ — прыгай!<br>🗑️ 🍽️ 🧹 — беги дальше!',start:'ПОБЕЖАЛИ!',hint:'Нажми на экран или пробел — прыжок.',score:'СЧЁТ',best:'РЕКОРД',music:'♫ МУЗЫКА',on:'ВКЛ',off:'ВЫКЛ',upload:'＋ СВОЯ МУЗЫКА',loaded:'ТВОЯ МУЗЫКА ЗАГРУЖЕНА',jump:'ПРЫЖОК!',again:'ЕЩЁ РАЗ!',over:'ОЙ-ОЙ!',beer:'Пиво разбилось! Жена всё услышала!',trash:'Споткнулся о беспорядок!',bad:'Жена поймала тебя за развлечениями!',good:'Ты перепрыгнул домашние дела!',slap:'ХРЯСЬ! ЖЕНА В ДЕЛЕ',status:'Безумный забег по семейной жизни',pause:'НАЖМИ, ЧТОБЫ ПРОДОЛЖИТЬ',flowers:'Какие красивые цветы!',nice:'Красиво увернулся!',hit:'АЙ!',musicFile:'Выбери музыкальный файл'}
+};
+let language='en',W=0,H=0,D=1,ground=0,scale=1,state='menu',time=0,last=0,score=0,best=0,speed=300,spawn=0,objects=[],particles=[],player={x:0,y:0,vy:0,run:0,stun:0},wife={x:-200,active:false},audio=null,musicOn=true,musicMode='synth',customAudio=null,musicTimer=null,musicStep=0;
+try{best=Number(localStorage.getItem('husbandrun_best')||0);language=localStorage.getItem('husbandrun_lang')||'en';musicOn=localStorage.getItem('husbandrun_music')!=='false'}catch(e){}
+const BAD=[{e:'🍺',name:'beer',kind:'beer'},{e:'🎮',name:'console',kind:'console'},{e:'🛋️',name:'sofa',kind:'sofa'},{e:'🎣',name:'fishing',kind:'fishing'},{e:'⚽',name:'football',kind:'football'},{e:'🍕',name:'pizza',kind:'pizza'}];
+const GOOD=[{e:'🗑️',name:'trash',kind:'trash'},{e:'🍽️',name:'dishes',kind:'dishes'},{e:'🧹',name:'broom',kind:'broom'},{e:'🧺',name:'laundry',kind:'laundry'},{e:'🧽',name:'sponge',kind:'sponge'},{e:'💐',name:'flowers',kind:'flowers'}];
+function tr(k){return L[language][k]||L.en[k]||k}
+function setLanguage(l){language=l;try{localStorage.setItem('husbandrun_lang',l)}catch(e){}langButtons.forEach(b=>b.classList.toggle('active',b.dataset.lang===l));document.documentElement.lang=l;refreshPanel()}
+function refreshPanel(){if(state==='menu'){panel.querySelector('h1').textContent=tr('title');panel.querySelectorAll('p')[0].innerHTML=tr('intro');panel.querySelectorAll('p')[1].innerHTML=tr('rules');document.getElementById('start').textContent=tr('start');document.getElementById('hint').textContent=tr('hint')}}
+langButtons.forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
+function resize(){D=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;canvas.width=Math.floor(W*D);canvas.height=Math.floor(H*D);ctx.setTransform(D,0,0,D,0,0);ground=H*.79;scale=Math.min(W/390,H/650);player.x=W*.24}
+addEventListener('resize',resize);resize();setLanguage(language);
+function ensureAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC()}if(audio&&audio.state==='suspended')audio.resume();return audio}
+function tone(freq,end,dur,type='sine',vol=.12,delay=0){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,end),t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur)}
+function noise(dur,vol,filter=900,delay=0){if(!audio)return;const b=audio.createBuffer(1,Math.floor(audio.sampleRate*dur),audio.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();src.buffer=b;f.type='lowpass';f.frequency.value=filter;g.gain.setValueAtTime(vol,audio.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+delay+dur);src.connect(f).connect(g).connect(audio.destination);src.start(audio.currentTime+delay)}
+function sound(kind){
+ensureAudio();if(!audio)return;
+if(kind==='jump'){tone(300,620,.12,'triangle',.15);tone(520,780,.1,'sine',.09,.06)}
+if(kind==='beer'){noise(.22,.45,1500);tone(780,180,.28,'triangle',.22);for(let i=0;i<4;i++)tone(1200+i*190,450,.12,'sine',.07,.04*i);noise(.35,.22,5000,.08)}
+if(kind==='trash'){noise(.24,.35,500);tone(115,45,.28,'sawtooth',.16);tone(500,120,.16,'square',.08,.12)}
+if(kind==='console'){tone(190,90,.16,'square',.14);tone(620,220,.23,'sawtooth',.1,.12)}
+if(kind==='wife'){noise(.16,.7,1800);tone(150,45,.3,'sawtooth',.4);noise(.12,.45,5000,.18);tone(800,200,.22,'triangle',.16,.22)}
+if(kind==='success'){tone(520,760,.13,'triangle',.12);tone(760,1040,.16,'triangle',.11,.12)}
+if(kind==='flower'){tone(900,1300,.25,'sine',.07);tone(1200,1600,.3,'sine',.05,.12)}
+}
+function startMusic(){if(!musicOn)return;ensureAudio();if(!audio)return;if(musicMode==='file'&&customAudio){customAudio.play().catch(()=>{});return}if(musicTimer)return;musicStep=0;musicTimer=setInterval(()=>{if(!musicOn||state==='menu'||state==='over')return;const notes=[261.63,329.63,392,329.63,293.66,349.23,440,349.23];const n=notes[musicStep%notes.length];tone(n,n*1.01,.22,'triangle',.025);if(musicStep%2===0)tone(n/2,n/2,.12,'sine',.035);musicStep++},260)}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(customAudio)customAudio.pause()}
+function toggleMusic(){musicOn=!musicOn;try{localStorage.setItem('husbandrun_music',String(musicOn))}catch(e){}if(musicOn)startMusic();else stopMusic();updateMusicButton()}
+function updateMusicButton(){musicBtn.textContent=tr('music')+' '+(musicOn?tr('on'):tr('off'));musicBtn.classList.toggle('active',musicOn)}
+musicBtn.addEventListener('click',()=>{ensureAudio();toggleMusic()});document.getElementById('upload').addEventListener('click',()=>fileInput.click());
+fileInput.addEventListener('change',()=>{const f=fileInput.files&&fileInput.files[0];if(!f)return;if(customAudio){customAudio.pause();URL.revokeObjectURL(customAudio.src)}customAudio=new Audio(URL.createObjectURL(f));customAudio.loop=true;musicMode='file';if(musicOn){stopMusic();customAudio.play().catch(()=>{})}statusEl.textContent=tr('loaded')+': '+f.name});
+updateMusicButton();
+function startGame(){ensureAudio();state='run';score=0;speed=300;spawn=.9;objects=[];particles=[];player.y=0;player.vy=0;player.stun=0;wife.active=false;panel.style.display='none';hud.style.display='block';statusEl.textContent=tr('status');if(musicOn)startMusic()}
+document.getElementById('start').addEventListener('click',startGame);
+function jump(){if(state!=='run')return;if(player.y<=1){player.vy=850;sound('jump');burst(player.x+20,ground-20,8,'#fff1c1')}}
+canvas.addEventListener('pointerdown',jump);
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preventDefault();jump()}});
+function burst(x,y,n,color,emoji){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*250,vy:-Math.random()*260-40,life:.45+Math.random()*.55,max:.9,size:4+Math.random()*9,color,emoji:emoji||null,rot:Math.random()*6})}
+function spawnObject(){const good=Math.random()<.43,list=good?GOOD:BAD,item=list[Math.floor(Math.random()*list.length)];objects.push({x:W+60,good,item,done:false,rot:0})}
+function gameOver(kind){if(state!=='run')return;state='hit';player.stun=0;wife.active=true;wife.x=W+100;sound(kind==='beer'?'beer':kind==='trash'?'trash':'wife');if(kind!=='beer'&&kind!=='trash')sound('wife');if(navigator.vibrate)try{navigator.vibrate([70,35,130])}catch(e){}if(score>best){best=score;try{localStorage.setItem('husbandrun_best',String(best))}catch(e){}}statusEl.textContent=tr('slap');burst(player.x+18,ground-90,18,'#ffde72','⭐')}
 function update(dt){
- if(st=='slap'){hit+=dt;y=Math.max(0,y-500*dt);if(hit>1.8){st='over';if(score>best){best=score;try{localStorage.setItem('muzh',best)}catch(e){}}
-  m.innerHTML='<h1>Game over</h1><p>'+why+'</p><p>Счёт: <b>'+score+'</b>. Рекорд: <b>'+best+'</b></p><button id="b">Ещё раз</button>';m.style.display='block';document.getElementById('b').onclick=start}return}
- if(st!='run')return;
- t+=dt;speed=Math.min(400,speed+4*dt);
- vy-=2400*dt;y+=vy*dt;if(y<=0){y=0;vy=0}
- next-=speed*dt;
- if(next<=0){const good=Math.random()<.5,l=good?GOOD:BAD;items.push({x:W+60,good,v:l[Math.random()*l.length|0],done:false});next=speed*(1.15+Math.random()*.6)}
- for(const i of items){i.x-=speed*dt;
-  if(!i.done&&i.x<=100){i.done=true;const air=y>45;
-   if(i.good&&air)return slap('Перепрыгнул: '+i.v[1]+'. А кто делать будет?');
-   if(!i.good&&!air)return slap('Попался: '+i.v[1]+'. Жена всё видела!');
-   score++;sfx('ok');i.gone=i.good;pop={s:i.good?'Молодец!':'Пронесло!',a:.8}}}
- items=items.filter(i=>i.x>-80&&!i.gone);
- if(pop&&(pop.a-=dt)<0)pop=null;
+time+=dt;if(state==='run'){speed=Math.min(520,speed+7*dt);spawn-=dt;if(spawn<=0){spawnObject();spawn= Math.max(.85,1.35-Math.min(.45,score*.008))+Math.random()*.45}
+player.run+=dt*speed*.045;player.vy-=2200*dt;player.y+=player.vy*dt;if(player.y<0){player.y=0;player.vy=0}
+for(const o of objects){o.x-=speed*dt;o.rot+=dt*2;if(!o.done&&o.x<player.x+40&&o.x>player.x-35){o.done=true;const airborne=player.y>48;if(o.good&&airborne){gameOver(o.item.kind==='flowers'?'wife':'chores');break}if(!o.good&&!airborne){gameOver(o.item.kind==='beer'?'beer':o.item.kind==='trash'?'trash':'caught');break}score++;sound(o.item.kind==='flowers'?'flower':'success');if(o.item.kind==='flowers'){burst(o.x,ground-40,20,'#ff91ba','🌸');statusEl.textContent=tr('flowers')}else{burst(o.x,ground-25,9,'#ffe49a');statusEl.textContent=tr('nice')}}}
+objects=objects.filter(o=>o.x>-80&&!o.done);
+}else if(state==='hit'){player.stun+=dt;wife.x=Math.max(player.x+15,wife.x-600*dt);if(player.stun>.8){burst(player.x+18,ground-110,2,'#ffdc62','⭐')}if(player.stun>2.1)finishGame()}
+for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=480*dt;p.life-=dt;p.rot+=dt*4}particles=particles.filter(p=>p.life>0);
+hud.textContent=tr('score')+' '+score+'   ·   '+tr('best')+' '+best;
 }
-function text(s,x,yy,size,col){g.font='700 '+size+'px system-ui';g.textAlign='center';g.textBaseline='middle';g.fillStyle=col||'#2b2140';g.fillText(s,x,yy)}
-function line(p,col,w){g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();p.forEach((a,i)=>i?g.lineTo(a[0],a[1]):g.moveTo(a[0],a[1]));g.stroke()}
-function circle(x,yy,r,col){g.fillStyle=col;g.beginPath();g.arc(x,yy,r,0,7);g.fill();g.strokeStyle='#2b2140';g.lineWidth=3;g.stroke()}
-function husband(){
- const x=100,b=G-y,sw=st=='run'&&!y?Math.sin(t*14)*18:12,sq=st!='run'&&hit<.3?14:0;
- line([[x-sw,b],[x,b-34],[x+sw,b]],'#2b2140',9);
- line([[x,b-34],[x,b-76+sq]],'#3b7dd8',24);
- line([[x+sw,b-48],[x,b-68+sq],[x-sw,b-50]],'#f2b48c',8);
- const h=b-102+sq*1.6;circle(x,h,24,'#f2b48c');
- line([[x-18,h-18],[x-4,h-27],[x+14,h-21]],'#5a3418',7);
- if(st=='run'){circle(x+9,h-3,3,'#2b2140');line([[x+4,h+10],[x+15,h+9]],'#2b2140',3)}
- else{text('✖',x-6,h-2,13);text('✖',x+12,h-2,13);circle(x+5,h+12,5,'#7a2533');
-  line([[x-2,h-26],[x+6,h-12],[x-5,h-3],[x+3,h+6]],'#b3122f',4);
-  line([[x+6,h-12],[x+17,h-9]],'#b3122f',3);
-  for(let k=0;k<3;k++)text('⭐',x+Math.cos(t*6+k*2.1)*34,h-36+Math.sin(t*6+k*2.1)*8,16)}
+function rounded(x,y,w,h,r,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill()}
+function house(){
+const wall=ctx.createLinearGradient(0,0,0,ground);wall.addColorStop(0,'#f6d8a6');wall.addColorStop(1,'#eabf91');ctx.fillStyle=wall;ctx.fillRect(0,0,W,ground);
+ctx.fillStyle='#d58d60';ctx.fillRect(0,ground-12,W,12);
+const shift=(time*speed*.13)%W;
+for(let x=-W-shift;x<W*2;x+=W){
+const bx=x+W*.13,by=ground*.23,bw=W*.25,bh=ground*.31;
+rounded(bx,by,bw,bh,8,'#fff1cf');ctx.fillStyle='#7dc4d3';ctx.fillRect(bx+7,by+7,bw-14,bh-14);ctx.fillStyle='#fff4d9';ctx.fillRect(bx+bw*.48,by+7,5,bh-14);ctx.fillRect(bx+7,by+bh*.48,bw-14,5);
+ctx.fillStyle='#b8794e';ctx.fillRect(bx-5,by+bh,bw+10,9);
+rounded(x+W*.55,ground*.42,W*.25,ground*.23,10,'#b77b59');rounded(x+W*.57,ground*.37,W*.21,ground*.1,9,'#d9a178');ctx.fillStyle='#e8b88b';ctx.fillRect(x+W*.58,ground*.62,W*.035,ground*.1);ctx.fillRect(x+W*.74,ground*.62,W*.035,ground*.1);
+rounded(x+W*.84,ground*.31,W*.1,ground*.28,5,'#95634b');ctx.fillStyle='#d8a16b';ctx.fillRect(x+W*.85,ground*.33,W*.08,ground*.045);ctx.fillRect(x+W*.85,ground*.44,W*.08,ground*.045);
+ctx.fillStyle='#4b9b70';ctx.fillRect(x+W*.08,ground*.61,6,ground*.08);ctx.beginPath();ctx.arc(x+W*.11,ground*.57,19,0,7);ctx.fill();ctx.fillStyle='#f0a8b7';ctx.beginPath();ctx.arc(x+W*.09,ground*.55,5,0,7);ctx.fill();ctx.beginPath();ctx.arc(x+W*.14,ground*.57,5,0,7);ctx.fill();
+rounded(x+W*.34,ground*.53,W*.12,ground*.1,5,'#d39b55');ctx.fillStyle='#765037';ctx.fillRect(x+W*.35,ground*.63,W*.015,ground*.09);ctx.fillRect(x+W*.44,ground*.63,W*.015,ground*.09);
 }
-function wife(){
- const x=Math.min(48,-60+hit*600),b=G,sw=hit<.2?-1:1;
- g.fillStyle='#e8456b';g.beginPath();g.moveTo(x,b-82);g.lineTo(x-28,b-12);g.lineTo(x+22,b-12);g.fill();
- line([[x-8,b-12],[x-8,b]],'#2b2140',7);line([[x+8,b-12],[x+8,b]],'#2b2140',7);
- circle(x-20,b-112,12,'#7a3b16');circle(x,b-104,22,'#f2b48c');
- line([[x-20,b-116],[x,b-128],[x+19,b-116]],'#7a3b16',10);
- line([[x+2,b-112],[x+10,b-107]],'#2b2140',3);circle(x+9,b-101,2,'#2b2140');line([[x+5,b-90],[x+15,b-93]],'#2b2140',3);
- const hx=x+44,hy=b-(sw<0?160:112);line([[x+2,b-72],[hx,hy]],'#f2b48c',9);circle(hx,hy,10,'#f2b48c');
+ctx.fillStyle='#c37b51';ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle='#e4a36f';for(let x=0;x<W;x+=48){ctx.fillRect(x+(Math.floor(time*speed*.04)%48),ground+5,23,3)}
+ctx.fillStyle='#9e6042';ctx.fillRect(0,ground-3,W,5);
 }
-function draw(){
- g.fillStyle='#8fd0c4';g.fillRect(0,0,W,H);
- g.fillStyle='#7cc2b6';const o=(t*60)%80;for(let x=-o;x<W;x+=80)g.fillRect(x,0,34,G);
- g.fillStyle='#b9773f';g.fillRect(0,G,W,H-G);
- const f=(t*(speed||230))%90;for(let x=-f;x<W+40;x+=90)line([[x,G],[x-30,H]],'#96592a',3);
- line([[0,G],[W,G]],'#2b2140',5);
- for(const i of items){text(i.v[0],i.x,G-22,40);g.font='700 14px system-ui';const w=g.measureText(i.v[1]).width+12;g.fillStyle='#fff8e7';g.fillRect(i.x-w/2,G+10,w,24);text(i.v[1],i.x,G+22,14)}
- if(st!='menu'){husband();if(st!='run')wife();
-  text('Счёт: '+score,W/2,56,26);
-  if(st=='run'&&pop)text(pop.s,110,G-190,22);
-  if(st=='slap'&&hit<1.2){text('ХРЯСЬ!',190,G-190,48,'#b3122f')}}
- else husband();
+function drawHusband(){
+const x=player.x,y=ground-player.y,run=Math.sin(player.run),bob=player.y===0?Math.abs(run)*3:0,stun=state==='hit'?Math.min(1,player.stun*2):0;
+ctx.save();ctx.translate(x,y-bob);ctx.scale(1.13,1.13);
+ctx.lineCap='round';ctx.lineJoin='round';
+ctx.strokeStyle='#25334c';ctx.lineWidth=12;
+ctx.beginPath();ctx.moveTo(-8,-33);ctx.lineTo(-14+run*13,-4);ctx.lineTo(-24-run*13,0);ctx.moveTo(8,-33);ctx.lineTo(15-run*13,-5);ctx.lineTo(27+run*13,0);ctx.stroke();
+ctx.fillStyle='#e84e70';ctx.beginPath();ctx.roundRect(-18,-87,36,54,10);ctx.fill();ctx.strokeStyle='#17243a';ctx.lineWidth=3;ctx.stroke();
+ctx.strokeStyle='#eab18a';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(-15,-78);ctx.lineTo(-26-run*8,-53);ctx.moveTo(15,-78);ctx.lineTo(24+run*8,-60);ctx.stroke();
+ctx.fillStyle='#efbd96';ctx.beginPath();ctx.arc(0,-106,23,0,7);ctx.fill();ctx.strokeStyle='#17243a';ctx.lineWidth=3;ctx.stroke();
+ctx.fillStyle='#59391f';ctx.beginPath();ctx.arc(0,-117,21,Math.PI,Math.PI*2);ctx.lineTo(19,-108);ctx.quadraticCurveTo(0,-122,-18,-105);ctx.fill();
+ctx.fillStyle='#17243a';ctx.beginPath();ctx.arc(8,-106,2.7,0,7);ctx.fill();ctx.beginPath();ctx.arc(-6,-106,2.7,0,7);ctx.fill();
+ctx.strokeStyle='#9b4c42';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(1,-99,7,.2,2.7);ctx.stroke();
+if(state==='hit'){ctx.fillStyle='#fff';ctx.font='bold 22px system-ui';ctx.fillText('✖',-18,-104);ctx.fillText('✖',7,-104)}
+ctx.restore();
 }
-y=0;
-function loop(n){const dt=Math.min(.033,(n-last)/1000||0);last=n;if(st!='run')t+=dt;update(dt);draw();requestAnimationFrame(loop)}
-requestAnimationFrame(loop);
-</script></body></html>
+function drawWife(){if(!wife.active)return;const x=wife.x,y=ground;ctx.save();ctx.translate(x,y);ctx.scale(1.05,1.05);ctx.fillStyle='#e94e78';ctx.beginPath();ctx.moveTo(-18,-85);ctx.lineTo(-36,-7);ctx.lineTo(28,-7);ctx.closePath();ctx.fill();ctx.strokeStyle='#17243a';ctx.lineWidth=3;ctx.stroke();ctx.strokeStyle='#25334c';ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(-10,-8);ctx.lineTo(-12,0);ctx.moveTo(13,-8);ctx.lineTo(15,0);ctx.stroke();ctx.fillStyle='#f0bd98';ctx.beginPath();ctx.arc(0,-108,22,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#6b3b20';ctx.beginPath();ctx.arc(0,-116,24,Math.PI,Math.PI*2);ctx.fill();ctx.fillRect(-24,-116,8,22);ctx.fillRect(16,-116,8,22);ctx.fillStyle='#17243a';ctx.beginPath();ctx.arc(-8,-109,2,0,7);ctx.arc(8,-109,2,0,7);ctx.fill();ctx.strokeStyle='#9a293d';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-8,-96);ctx.lineTo(8,-96);ctx.stroke();ctx.strokeStyle='#f0bd98';ctx.lineWidth=9;ctx.beginPath();ctx.moveTo(12,-77);ctx.lineTo(-26,-126);ctx.stroke();ctx.restore()}
+function drawObjects(){for(const o of objects){ctx.save();ctx.translate(o.x,ground-22+Math.sin(o.rot*2)*3);ctx.rotate(Math.sin(o.rot)*.04);ctx.font='44px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(o.item.e,0,0);ctx.restore()}}
+function drawParticles(){for(const p of particles){ctx.globalAlpha=Math.max(0,p.life/p.max);if(p.emoji){ctx.font='17px system-ui';ctx.fillText(p.emoji,p.x,p.y)}else{ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,p.size*Math.max(.2,p.life),0,7);ctx.fill()}}ctx.globalAlpha=1}
+function draw(){ctx.clearRect(0,0,W,H);house();drawObjects();drawHusband();drawWife();drawParticles();if(state==='hit'&&player.stun<1.3){ctx.fillStyle='#fff';ctx.font='1000 36px system-ui';ctx.textAlign='center';ctx.fillText(tr('hit'),W*.53,ground-190);ctx.font='1000 24px system-ui';ctx.fillStyle='#e53f5d';ctx.fillText(tr('slap'),W*.53,ground-155)}}
+function finishGame(){state='over';wife.active=false;stopMusic();panel.style.display='block';panel.innerHTML='<div class="hero">💥👩</div><h1>'+tr('over')+'</h1><p>'+tr('slap')+'</p><p><b>'+tr('score')+': '+score+'</b> · '+tr('best')+': '+best+'</p><button id="start">'+tr('again')+'</button><div id="hint">'+tr('hint')+'</div>';document.getElementById('start').addEventListener('click',startGame)}
+function loop(ts){const dt=Math.min(.034,(ts-last)/1000||0);last=ts;if(state!=='menu')update(dt);draw();requestAnimationFrame(loop)}
+hud.style.display='none';requestAnimationFrame(loop);refreshPanel();updateMusicButton();
+})();
+</script>
+</body></html>
