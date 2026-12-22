@@ -68,6 +68,8 @@ function noise(dur,vol,filter=900,delay=0){if(!audio)return;const b=audio.create
 function sound(kind){
 ensureAudio();if(!audio)return;
 if(kind==='jump'){tone(300,620,.12,'triangle',.15);tone(520,780,.1,'sine',.09,.06)}
+if(kind==='beerJump'){tone(1050,720,.16,'triangle',.11);tone(1450,980,.12,'sine',.08,.06)}
+if(kind==='trashJump'){noise(.2,.2,2600);tone(260,130,.16,'square',.08)}
 if(kind==='beer'){noise(.22,.45,1500);tone(780,180,.28,'triangle',.22);for(let i=0;i<4;i++)tone(1200+i*190,450,.12,'sine',.07,.04*i);noise(.35,.22,5000,.08)}
 if(kind==='trash'){noise(.24,.35,500);tone(115,45,.28,'sawtooth',.16);tone(500,120,.16,'square',.08,.12)}
 if(kind==='console'){tone(190,90,.16,'square',.14);tone(620,220,.23,'sawtooth',.1,.12)}
@@ -93,7 +95,7 @@ function gameOver(kind){if(state!=='run')return;state='hit';player.stun=0;wife.a
 function update(dt){
 time+=dt;if(state==='run'){speed=Math.min(520,speed+7*dt);spawn-=dt;if(spawn<=0){spawnObject();spawn= Math.max(.85,1.35-Math.min(.45,score*.008))+Math.random()*.45}
 player.run+=dt*speed*.045;player.vy-=2200*dt;player.y+=player.vy*dt;if(player.y<0){player.y=0;player.vy=0}
-for(const o of objects){o.x-=speed*dt;o.rot+=dt*2;if(!o.done&&o.x<player.x+40&&o.x>player.x-35){o.done=true;const airborne=player.y>48;if(o.good&&airborne){gameOver(o.item.kind==='flowers'?'wife':'chores');break}if(!o.good&&!airborne){gameOver(o.item.kind==='beer'?'beer':o.item.kind==='trash'?'trash':'caught');break}score++;sound(o.item.kind==='flowers'?'flower':'success');if(o.item.kind==='flowers'){burst(o.x,ground-40,20,'#ff91ba','🌸');statusEl.textContent=tr('flowers')}else{burst(o.x,ground-25,9,'#ffe49a');statusEl.textContent=tr('nice')}}}
+for(const o of objects){o.x-=speed*dt;o.rot+=dt*2;if(!o.done&&o.x<player.x+40&&o.x>player.x-35){o.done=true;const airborne=player.y>48;if(o.good&&airborne){gameOver(o.item.kind==='flowers'?'wife':o.item.kind);break}if(!o.good&&!airborne){gameOver(o.item.kind==='beer'?'beer':o.item.kind==='trash'?'trash':'caught');break}score++;sound(o.item.kind==='flowers'?'flower':(!o.good&&o.item.kind==='beer'?'beerJump':(!o.good&&o.item.kind==='trash'?'trashJump':'success')));if(o.item.kind==='flowers'){burst(o.x,ground-40,20,'#ff91ba','🌸');statusEl.textContent=tr('flowers')}else{burst(o.x,ground-25,9,'#ffe49a');statusEl.textContent=tr('nice')}}}
 objects=objects.filter(o=>o.x>-80&&!o.done);
 }else if(state==='hit'){player.stun+=dt;wife.x=Math.max(player.x+15,wife.x-600*dt);if(player.stun>.8){burst(player.x+18,ground-110,2,'#ffdc62','⭐')}if(player.stun>2.1)finishGame()}
 for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=480*dt;p.life-=dt;p.rot+=dt*4}particles=particles.filter(p=>p.life>0);
