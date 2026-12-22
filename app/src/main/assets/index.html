@@ -118,7 +118,7 @@ function showFeedback(text,good){feedbackEl.textContent=text;feedbackEl.style.co
 function gameOver(kind,category){if(state!=='run')return;state='hit';player.stun=0;wife.active=false;wife.x=W+100;if(kind==='beer')sound('beer');else if(kind==='trash')sound('trash');else if(kind==='console')sound('console');sound('wife');if(navigator.vibrate)try{navigator.vibrate([70,35,130])}catch(e){}if(score>best){best=score;try{localStorage.setItem('husbandrun_best',String(best))}catch(e){}}redFlash.classList.remove('show');void redFlash.offsetWidth;redFlash.classList.add('show');showFeedback(tr(category==='fun'?'bad':'good'),false);statusEl.textContent=tr('slap');burst(player.x+18,ground-90,24,'#ffde72','⭐')}
 function update(dt){
 if(state!=='paused')time+=dt;if(state==='run'){speed=Math.min(520,speed+7*dt);spawn-=dt;if(spawn<=0){spawnObject();spawn= Math.max(.85,1.35-Math.min(.45,score*.008))+Math.random()*.45}
-player.run+=dt*speed*.032;player.vy-=2200*dt;player.y+=player.vy*dt;if(player.y<0){player.y=0;player.vy=0}
+player.run+=dt*speed*.019;player.vy-=2200*dt;player.y+=player.vy*dt;if(player.y<0){player.y=0;player.vy=0}
 for(const o of objects){o.x-=speed*dt;o.rot+=dt*2;if(!o.done&&o.x<player.x+40&&o.x>player.x-35){o.done=true;const airborne=player.y>48;if(o.good&&airborne){gameOver(o.item.kind,'chores');break}if(!o.good&&!airborne){gameOver(o.item.kind,'fun');break}score++;itemSound(o.item.kind);if(o.good){sound('applause');showFeedback(o.item.kind==='flowers'?'🌸 '+tr('flowers')+'  +1':'👏 '+tr('taskDone')+'  +1',true);burst(o.x,ground-40,20,'#ff91ba',o.item.kind==='flowers'?'🌸':'👏');statusEl.textContent=tr(o.item.kind==='flowers'?'flowers':'taskDone')}else{sound('success');showFeedback('✨ '+tr('nice')+'  +1',true);burst(o.x,ground-25,15,'#9dffd4','✨');statusEl.textContent=tr('nice')}}}
 objects=objects.filter(o=>o.x>-80&&!o.done);
 }else if(state==='paused'){/* Game world intentionally frozen while settings are open. */}else if(state==='hit'){player.stun+=dt;wife.x=Math.max(player.x+15,wife.x-600*dt);if(player.stun>.8){burst(player.x+18,ground-110,2,'#ffdc62','⭐')}if(player.stun>2.1)finishGame()}
@@ -143,7 +143,7 @@ ctx.fillStyle='#c37b51';ctx.fillRect(0,ground,W,H-ground);ctx.fillStyle='#e4a36f
 ctx.fillStyle='#9e6042';ctx.fillRect(0,ground-3,W,5);
 }
 function drawHusband(){
-const x=player.x,y=ground-player.y,phase=player.run,cycle=Math.sin(phase),cycle2=Math.sin(phase+Math.PI),bob=player.y===0?Math.sin(phase*2)*1.25:0;
+const x=player.x,y=ground-player.y,phase=player.run,cycle=Math.sin(phase),cycle2=Math.sin(phase+Math.PI),bob=player.y===0?Math.sin(phase*2)*.75:0;
 const stunned=state==='hit',look=characters[selectedCharacter];
 ctx.save();ctx.translate(x,y-bob);ctx.scale(1.13,1.13);ctx.lineCap='round';ctx.lineJoin='round';
 if(stunned){ctx.rotate(-.16*Math.min(1,player.stun*2))}
@@ -153,8 +153,8 @@ if(!stunned){leg(cycle*.88,'#26354e',9);leg(cycle2*.88,'#46536b',8)}else{leg(.1,
 // Torso leans forward: this is a side-on runner, facing right.
 ctx.save();ctx.rotate(stunned?-.12:-.12);ctx.fillStyle=look.shirt;ctx.beginPath();ctx.roundRect(-13,-83,29,51,9);ctx.fill();ctx.strokeStyle='#17243a';ctx.lineWidth=3;ctx.stroke();ctx.restore();
 // Opposing arm swing, with shoulder, elbow and forearm joints.
-function arm(swing,back){const shoulderX=back?-8:9,shoulderY=-75,upper=12,fore=13;const a=swing,elbowX=shoulderX+Math.sin(a)*upper,elbowY=shoulderY+13+Math.cos(a)*3;const wristA=a+(back?-.95:.95),handX=elbowX+Math.sin(wristA)*fore,handY=elbowY+12+Math.cos(wristA)*3;ctx.strokeStyle=look.skin;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(shoulderX,shoulderY);ctx.lineTo(elbowX,elbowY);ctx.lineTo(handX,handY);ctx.stroke();ctx.fillStyle=look.skin;ctx.beginPath();ctx.arc(elbowX,elbowY,3.3,0,Math.PI*2);ctx.arc(handX,handY,3.8,0,Math.PI*2);ctx.fill()}
-if(!stunned){const swing=cycle*.72;arm(-swing-.12,true);arm(swing+.12,false)}else{arm(-.7,true);arm(1.2,false)}
+function arm(swing,back){const shoulderX=back?-8:9,shoulderY=-75,upper=12,fore=13;const a=swing;const elbowX=shoulderX+Math.sin(a)*upper*.22,elbowY=shoulderY+12+Math.sin(a)*8;const wristA=a+(back?-.95:.95),handX=elbowX+Math.sin(wristA)*fore*.2,handY=elbowY+11+Math.sin(wristA)*6;ctx.strokeStyle=look.skin;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(shoulderX,shoulderY);ctx.lineTo(elbowX,elbowY);ctx.lineTo(handX,handY);ctx.stroke();ctx.fillStyle=look.skin;ctx.beginPath();ctx.arc(elbowX,elbowY,3.3,0,Math.PI*2);ctx.arc(handX,handY,3.8,0,Math.PI*2);ctx.fill()}
+if(!stunned){const swing=cycle*.82;arm(-swing-.08,true);arm(swing+.08,false)}else{arm(-.7,true);arm(1.2,false)}
 // Side profile: one visible eye, a forward-pointing nose, and swept-back hair.
 ctx.fillStyle=look.skin;ctx.beginPath();ctx.ellipse(5,-105,19,23,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#17243a';ctx.lineWidth=2.5;ctx.stroke();
 ctx.fillStyle=look.skin;ctx.beginPath();ctx.moveTo(19,-106);ctx.lineTo(29,-101);ctx.lineTo(19,-98);ctx.closePath();ctx.fill();ctx.stroke();
