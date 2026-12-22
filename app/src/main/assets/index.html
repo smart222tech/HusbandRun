@@ -21,7 +21,7 @@
 #start{background:var(--pink);color:white;border:3px solid var(--ink);border-radius:15px;padding:12px 30px;font-weight:1000;font-size:21px;box-shadow:0 5px 0 var(--ink);margin-top:9px}
 #hint{font-size:12px;opacity:.75;margin-top:12px}
 #panel .small{font-size:12px;opacity:.72}
-#status{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;color:white;background:#17243acc;border-radius:20px;padding:7px 13px;font-size:12px;font-weight:800;white-space:nowrap} #feedback{position:fixed;left:50%;top:30%;transform:translate(-50%,-50%) scale(.8);z-index:6;pointer-events:none;opacity:0;text-align:center;color:#fff;font-size:clamp(23px,6vw,36px);font-weight:1000;text-shadow:0 4px 0 #17243a,0 0 18px #17243a;white-space:pre-line} #feedback.show{animation:feedbackPop .95s ease-out} @keyframes feedbackPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(.9)}} #redFlash{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,#ff3636aa,#9b001dcc);opacity:0} #redFlash.show{animation:redPulse .75s ease-out} @keyframes redPulse{0%{opacity:0}18%{opacity:.9}50%{opacity:.55}100%{opacity:0}}
+#status{position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:2;color:white;background:#17243acc;border-radius:20px;padding:7px 13px;font-size:12px;font-weight:800;white-space:nowrap} #feedback{position:fixed;left:50%;top:30%;max-width:90vw;transform:translate(-50%,-50%) scale(.8);z-index:6;pointer-events:none;opacity:0;text-align:center;color:#fff;font-size:clamp(23px,6vw,36px);font-weight:1000;text-shadow:0 4px 0 #17243a,0 0 18px #17243a;white-space:pre-line} #feedback.show{animation:feedbackPop .95s ease-out} @keyframes feedbackPop{0%{opacity:0;transform:translate(-50%,-35%) scale(.5)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12)}72%{opacity:1;transform:translate(-50%,-50%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(.9)}} #redFlash{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,#ff3636aa,#9b001dcc);opacity:0} #redFlash.show{animation:redPulse .75s ease-out} @keyframes redPulse{0%{opacity:0}18%{opacity:.9}50%{opacity:.55}100%{opacity:0}}
 @media(min-width:700px){#tools{top:72px}#hud{top:72px}}
 </style></head>
 <body>
@@ -70,6 +70,24 @@ if(kind==='success'){tone(520,760,.13,'triangle',.12);tone(760,1040,.16,'triangl
 if(kind==='applause'){for(let i=0;i<9;i++){noise(.07,.12,2600,i*.055);tone(500+Math.random()*450,260,.07,'triangle',.035,i*.055)}tone(660,880,.28,'sine',.08,.2)}
 if(kind==='flower'){tone(900,1300,.25,'sine',.07);tone(1200,1600,.3,'sine',.05,.12)}
 }
+function itemSound(kind){
+if(!audio)return;
+switch(kind){
+case 'beer':noise(.12,.16,4200);tone(920,520,.16,'triangle',.09,.03);break;
+case 'console':tone(180,420,.1,'square',.08);tone(640,980,.12,'square',.055,.08);break;
+case 'sofa':tone(105,65,.2,'sine',.16);noise(.12,.08,420,.02);break;
+case 'fishing':tone(760,1180,.18,'sine',.07);tone(1180,720,.16,'triangle',.045,.12);break;
+case 'football':noise(.08,.2,900);tone(125,70,.13,'sine',.14);break;
+case 'pizza':tone(620,880,.09,'triangle',.07);tone(880,1240,.14,'sine',.05,.08);break;
+case 'trash':noise(.16,.12,1800);tone(220,110,.14,'triangle',.06);break;
+case 'dishes':tone(1450,1100,.11,'sine',.07);tone(1850,1400,.14,'sine',.05,.07);break;
+case 'broom':noise(.24,.12,1100);tone(180,120,.18,'triangle',.045);break;
+case 'laundry':noise(.2,.1,700);tone(330,260,.18,'sine',.04);break;
+case 'sponge':tone(260,180,.12,'sine',.07);noise(.1,.07,1600,.05);break;
+case 'flowers':tone(900,1300,.25,'sine',.07);tone(1200,1600,.3,'sine',.05,.12);break;
+default:tone(520,760,.12,'triangle',.07);
+}
+}
 function startMusic(){if(!musicOn)return;ensureAudio();if(!audio)return;if(musicMode==='file'&&customAudio){customAudio.play().catch(()=>{});return}if(musicTimer)return;musicStep=0;const progression=[[130.81,164.81,196,246.94],[110,138.59,164.81,220],[98,123.47,146.83,196],[116.54,146.83,174.61,233.08]];musicTimer=setInterval(()=>{if(!musicOn||state==='menu'||state==='over')return;const bar=Math.floor(musicStep/8)%progression.length,notes=progression[bar],step=musicStep%8,n=notes[step%4];tone(n,n*.995,1.05,'sine',.026);tone(n*2,n*1.99,.48,'triangle',.012,.03);if(step===0){tone(notes[0]/2,notes[0]/2,.9,'sine',.07);tone(notes[0]/4,notes[0]/4,.65,'sine',.045);noise(.12,.035,180,.02)}else if(step===4){noise(.16,.045,700,.02);tone(n*.5,n*.48,.18,'triangle',.035)}else if(step%2===0)tone(n*3,n*2.98,.12,'sine',.012);musicStep++},420)}
 function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(customAudio)customAudio.pause()}
 function toggleMusic(){musicOn=!musicOn;try{localStorage.setItem('husbandrun_music',String(musicOn))}catch(e){}if(musicOn)startMusic();else stopMusic();updateMusicButton()}
@@ -85,11 +103,11 @@ addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){e.preven
 function burst(x,y,n,color,emoji){for(let i=0;i<n;i++)particles.push({x,y,vx:(Math.random()-.5)*250,vy:-Math.random()*260-40,life:.45+Math.random()*.55,max:.9,size:4+Math.random()*9,color,emoji:emoji||null,rot:Math.random()*6})}
 function spawnObject(){const good=Math.random()<.43,list=good?GOOD:BAD,item=list[Math.floor(Math.random()*list.length)];objects.push({x:W+60,good,item,done:false,rot:0})}
 function showFeedback(text,good){feedbackEl.textContent=text;feedbackEl.style.color=good?'#9dffd4':'#ffb1b1';feedbackEl.classList.remove('show');void feedbackEl.offsetWidth;feedbackEl.classList.add('show')}
-function gameOver(kind){if(state!=='run')return;state='hit';player.stun=0;wife.active=false;wife.x=W+100;sound(kind==='beer'?'beer':kind==='trash'?'trash':'wife');if(kind!=='beer'&&kind!=='trash')sound('wife');if(navigator.vibrate)try{navigator.vibrate([70,35,130])}catch(e){}if(score>best){best=score;try{localStorage.setItem('husbandrun_best',String(best))}catch(e){}}redFlash.classList.remove('show');void redFlash.offsetWidth;redFlash.classList.add('show');showFeedback(kind==='beer'?'WRONG!  BEER!':'WRONG!  CHORES!',false);statusEl.textContent=tr('slap');burst(player.x+18,ground-90,24,'#ffde72','⭐')}
+function gameOver(kind,category){if(state!=='run')return;state='hit';player.stun=0;wife.active=false;wife.x=W+100;if(kind==='beer')sound('beer');else if(kind==='trash')sound('trash');else if(kind==='console')sound('console');sound('wife');if(navigator.vibrate)try{navigator.vibrate([70,35,130])}catch(e){}if(score>best){best=score;try{localStorage.setItem('husbandrun_best',String(best))}catch(e){}}redFlash.classList.remove('show');void redFlash.offsetWidth;redFlash.classList.add('show');showFeedback(tr(category==='fun'?'bad':'good'),false);statusEl.textContent=tr('slap');burst(player.x+18,ground-90,24,'#ffde72','⭐')}
 function update(dt){
 time+=dt;if(state==='run'){speed=Math.min(520,speed+7*dt);spawn-=dt;if(spawn<=0){spawnObject();spawn= Math.max(.85,1.35-Math.min(.45,score*.008))+Math.random()*.45}
 player.run+=dt*speed*.045;player.vy-=2200*dt;player.y+=player.vy*dt;if(player.y<0){player.y=0;player.vy=0}
-for(const o of objects){o.x-=speed*dt;o.rot+=dt*2;if(!o.done&&o.x<player.x+40&&o.x>player.x-35){o.done=true;const airborne=player.y>48;if(o.good&&airborne){gameOver(o.item.kind);break}if(!o.good&&!airborne){gameOver(o.item.kind==='beer'?'beer':o.item.kind==='trash'?'trash':'caught');break}score++;sound(o.item.kind==='flowers'?'flower':'success');if(o.good){sound('applause');showFeedback(o.item.kind==='flowers'?'🌸 FLOWERS!  +1':'GOOD JOB!  +1',true);burst(o.x,ground-40,20,'#ff91ba',o.item.kind==='flowers'?'🌸':'👏');statusEl.textContent=tr('flowers')}else{showFeedback(o.item.kind.toUpperCase()+' AVOIDED!  +1',true);burst(o.x,ground-25,15,'#9dffd4','✨');statusEl.textContent=tr('nice')}}}
+for(const o of objects){o.x-=speed*dt;o.rot+=dt*2;if(!o.done&&o.x<player.x+40&&o.x>player.x-35){o.done=true;const airborne=player.y>48;if(o.good&&airborne){gameOver(o.item.kind,'chores');break}if(!o.good&&!airborne){gameOver(o.item.kind,'fun');break}score++;itemSound(o.item.kind);if(o.good){sound('applause');showFeedback(o.item.kind==='flowers'?'🌸 '+tr('flowers')+'  +1':'👏 '+tr('good')+'  +1',true);burst(o.x,ground-40,20,'#ff91ba',o.item.kind==='flowers'?'🌸':'👏');statusEl.textContent=tr('flowers')}else{sound('success');showFeedback('✨ '+tr('nice')+'  +1',true);burst(o.x,ground-25,15,'#9dffd4','✨');statusEl.textContent=tr('nice')}}}
 objects=objects.filter(o=>o.x>-80&&!o.done);
 }else if(state==='hit'){player.stun+=dt;wife.x=Math.max(player.x+15,wife.x-600*dt);if(player.stun>.8){burst(player.x+18,ground-110,2,'#ffdc62','⭐')}if(player.stun>2.1)finishGame()}
 for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=480*dt;p.life-=dt;p.rot+=dt*4}particles=particles.filter(p=>p.life>0);
