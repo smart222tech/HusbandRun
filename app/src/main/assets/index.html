@@ -146,12 +146,12 @@ const stunned=state==='hit',look=characters[selectedCharacter];
 ctx.save();ctx.translate(x,y-bob);ctx.scale(1.13,1.13);ctx.lineCap='round';ctx.lineJoin='round';
 if(stunned){ctx.rotate(-.16*Math.min(1,player.stun*2))}
 const hipY=-34,legLen=26,footLen=15;
-function leg(a,color,width){const kx=Math.sin(a)*legLen,ky=Math.cos(a)*legLen;const fx=kx+Math.sin(a+(a>0?-.62:.62))*footLen,fy=ky+Math.cos(a+(a>0?-.62:.62))*footLen;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(-2,hipY);ctx.lineTo(kx,hipY+ky);ctx.lineTo(fx,hipY+ky+fy);ctx.stroke();ctx.strokeStyle='#25334c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(fx-2,hipY+ky+fy);ctx.lineTo(fx+10,hipY+ky+fy);ctx.stroke()}
+function leg(a,color,width){const kx=Math.sin(a)*legLen,ky=Math.cos(a)*legLen;const fx=kx+Math.sin(a+(a>0?-.62:.62))*footLen,fy=ky+Math.cos(a+(a>0?-.62:.62))*footLen;ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(-2,hipY);ctx.lineTo(kx,hipY+ky);ctx.lineTo(fx,hipY+ky+fy);ctx.stroke();ctx.strokeStyle=look.pants;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(fx-2,hipY+ky+fy);ctx.lineTo(fx+10,hipY+ky+fy);ctx.stroke()}
 if(!stunned){leg(cycle*.88,'#26354e',9);leg(cycle2*.88,'#46536b',8)}else{leg(.1,'#26354e',9);leg(-.2,'#46536b',8)}
 // Torso leans forward: this is a side-on runner, facing right.
 ctx.save();ctx.rotate(stunned?-.12:-.12);ctx.fillStyle=look.shirt;ctx.beginPath();ctx.roundRect(-13,-83,29,51,9);ctx.fill();ctx.strokeStyle='#17243a';ctx.lineWidth=3;ctx.stroke();ctx.restore();
 // Opposing arm swing, with shoulder, elbow and forearm joints.
-function arm(swing,back){const shoulderX=back?-9:10,shoulderY=-75,upper=17,fore=17;const a=swing,dir=back?-1:1;const ex=shoulderX+Math.sin(a)*upper,ey=shoulderY+Math.cos(a)*upper;const wristA=a+dir*.72;const hx=ex+Math.sin(wristA)*fore,hy=ey+Math.cos(wristA)*fore;ctx.strokeStyle=look.skin;ctx.lineWidth=7.5;ctx.beginPath();ctx.moveTo(shoulderX,shoulderY);ctx.lineTo(ex,ey);ctx.lineTo(hx,hy);ctx.stroke();ctx.fillStyle=look.skin;ctx.beginPath();ctx.arc(hx,hy,4,0,Math.PI*2);ctx.fill()}
+function arm(swing,back){const shoulderX=back?-8:9,shoulderY=-75,upper=12,fore=13;const a=swing,elbowX=shoulderX+Math.sin(a)*upper,elbowY=shoulderY+13+Math.cos(a)*3;const wristA=a+(back?-.95:.95),handX=elbowX+Math.sin(wristA)*fore,handY=elbowY+12+Math.cos(wristA)*3;ctx.strokeStyle=look.skin;ctx.lineWidth=7;ctx.beginPath();ctx.moveTo(shoulderX,shoulderY);ctx.lineTo(elbowX,elbowY);ctx.lineTo(handX,handY);ctx.stroke();ctx.fillStyle=look.skin;ctx.beginPath();ctx.arc(elbowX,elbowY,3.3,0,Math.PI*2);ctx.arc(handX,handY,3.8,0,Math.PI*2);ctx.fill()}
 if(!stunned){const swing=cycle*.72;arm(-swing-.12,true);arm(swing+.12,false)}else{arm(-.7,true);arm(1.2,false)}
 // Side profile: one visible eye, a forward-pointing nose, and swept-back hair.
 ctx.fillStyle=look.skin;ctx.beginPath();ctx.ellipse(5,-105,19,23,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#17243a';ctx.lineWidth=2.5;ctx.stroke();
