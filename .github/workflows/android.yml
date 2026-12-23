@@ -87,3 +87,16 @@ jobs:
           path: app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 30
+
+      - name: Build unsigned release bundle (no upload key configured)
+        if: steps.signing.outputs.ready != 'true'
+        run: gradle --no-daemon bundleRelease
+
+      - name: Upload unsigned AAB for local signing
+        if: steps.signing.outputs.ready != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: HusbandRun-unsigned-aab
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
+          retention-days: 30
