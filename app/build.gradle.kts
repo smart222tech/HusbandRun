@@ -12,6 +12,25 @@ android {
         versionName = "1.4"
     }
 
+    signingConfigs {
+        create("release") {
+            // The keystore is supplied by GitHub Actions secrets at build time.
+            val keystorePath = System.getenv("UPLOAD_KEYSTORE_PATH")
+            if (!keystorePath.isNullOrBlank()) {
+                storeFile = file(keystorePath)
+            }
+            storePassword = System.getenv("ANDROID_UPLOAD_KEYSTORE_PASSWORD") ?: ""
+            keyAlias = System.getenv("ANDROID_UPLOAD_KEY_ALIAS") ?: ""
+            keyPassword = System.getenv("ANDROID_UPLOAD_KEY_PASSWORD") ?: ""
+        }
+    }
+
+    buildTypes {
+        getByName("release") {
+            signingConfig = signingConfigs.getByName("release")
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
