@@ -1,27 +1,39 @@
 # Husband, Run! (MuzhBegi)
 
-A colorful anime/chibi comedy runner project by PVUL.
+A colorful anime/chibi comedy runner for Android by PVUL.
 
 ## Repository map
+- `app/src/main/assets/index.html` — HTML5 Canvas game, UI, animation, and gameplay logic.
+- `app/src/main/java/com/pvul/husbandrun/MainActivity.kt` — Android WebView host.
+- `app/src/main/AndroidManifest.xml` — Android app configuration.
+- `app/build.gradle.kts` — application ID, SDK levels, and version.
 - `docs/ROADMAP.md` — product roadmap and iteration acceptance criteria.
 - `docs/PLAY-CONSOLE-CHECKLIST.md` — Google Play release checklist.
-- `docs/PAGES-SETUP.md` — one-time GitHub Pages setup.
+- `docs/PAGES-SETUP.md` — GitHub Pages setup notes.
 - `store-listing/` — German, Russian, and English listing drafts.
 - `privacy-policy/` — privacy-policy audit checklist (not a publishable policy).
 - `site/` — development landing page.
-- `.github/workflows/` — CI and Pages deployment workflows.
+- `.github/workflows/android.yml` — Android debug APK build.
+- `.github/workflows/pages.yml` — GitHub Pages deployment.
 - `CHANGELOG.md` — repository changes.
 
-## Current development status
-The repository currently has planning, store-copy drafts, a development landing page, and workflow configuration. The Android Gradle project and verified gameplay build still need to be added/located before APK/AAB builds, gameplay screenshots, a final privacy policy, or Play release can be claimed.
+## Android configuration
+- Application ID: `com.pvul.husbandrun`
+- Version name: `1.4`
+- Version code: `4`
+- minSdk: 23
+- targetSdk: 35
+- compileSdk: 35
 
-## Build status
-No successful Android build is claimed yet. The Android CI workflow checks for a Gradle wrapper and reports a clear skip if the Android project is not present.
+## Verified status (2026-12-23)
+- The Android APK workflow completed successfully on GitHub Actions; the debug APK artifact was uploaded.
+- This verifies a debug APK build, not a release-signed AAB or Play-ready release.
+- The Pages workflow previously failed at Configure Pages because the Pages site was not enabled/configured at that time. The repository owner has since enabled Pages; rerun the workflow to verify deployment.
+- Store descriptions are drafts. Verify every feature against the release build before publishing.
+- The privacy-policy folder contains an audit checklist, not a final legal policy.
 
 ## Next steps
-1. Add or restore the complete Android source project and Gradle wrapper.
-2. Confirm the application ID from the Gradle configuration before creating the Play Console app.
-3. Run CI and fix compile/test failures.
-4. Capture real screenshots from a tested build.
-5. Audit SDKs, permissions, and network behavior; then finalize privacy policy and Data safety declarations.
-6. Prepare a release-signed AAB using protected signing secrets or Play App Signing.
+1. Improve and test gameplay directly in `app/src/main/assets/index.html`.
+2. Capture real screenshots from a tested build.
+3. Audit SDKs, permissions, and network behavior; then finalize privacy policy and Data safety declarations.
+4. Prepare a release-signed AAB using protected signing secrets or Play App Signing.
