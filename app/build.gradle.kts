@@ -6,10 +6,10 @@ android {
 
     defaultConfig {
         applicationId = "com.pvul.husbandrun"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.4"
+        versionCode = 5
+        versionName = "1.4.1"
     }
 
     signingConfigs {
