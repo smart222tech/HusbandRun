@@ -11,3 +11,6 @@
 - Verified GitHub Actions Android debug APK build and artifact upload succeeded.
 
 > Debug APK success does not imply a release-signed AAB or a Play-ready build.
+
+## Gameplay update
+- Added automatic pause when the app is sent to the background or the page is hidden, preventing the runner from continuing while the player switches apps.
