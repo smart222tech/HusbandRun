@@ -19,11 +19,11 @@ A colorful anime/chibi comedy runner for Android by PVUL.
 
 ## Android configuration
 - Application ID: `com.pvul.husbandrun`
-- Version name: `1.4`
-- Version code: `4`
-- minSdk: 23
-- targetSdk: 35
-- compileSdk: 35
+- Version name: `1.4.2`
+- Version code: `6`
+- minSdk: 24
+- targetSdk: 36
+- compileSdk: 36
 
 ## Verified status (2026-12-23)
 - The Android APK workflow completed successfully on GitHub Actions; the debug APK artifact was uploaded.
