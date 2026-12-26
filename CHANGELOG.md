@@ -23,3 +23,10 @@
 ## Build 008 — 1.4.4
 - Widen camera view (0.88 zoom), reduce starting speed to 250, and smooth acceleration to 2.5/s (cap 390).
 - Preserve existing local storage and reward accounting.
+
+
+## Build 009 — 1.4.5
+- Fix startup failure caused by `speed` referencing `START_SPEED` before the `const` declaration was initialized.
+- Move camera and speed constants before dependent state initialization.
+- Add CI validation for the embedded game script syntax and startup constant ordering.
+- Preserve Build 008 camera, speed, gameplay, and local progress behavior.
