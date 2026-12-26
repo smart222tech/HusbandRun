@@ -19,8 +19,8 @@ A colorful anime/chibi comedy runner for Android by PVUL.
 
 ## Android configuration
 - Application ID: `com.pvul.husbandrun`
-- Version name: `1.4.3`
-- Version code: `7`
+- Version name: `1.4.5`
+- Version code: `9`
 - minSdk: 24
 - targetSdk: 36
 - compileSdk: 36
@@ -44,3 +44,9 @@ A colorful anime/chibi comedy runner for Android by PVUL.
 
 ## Build 008 — 1.4.4
 Camera zoom 0.88; starting speed 250, acceleration 2.5/s, maximum 390. Android versionCode 8. See Actions for signed AAB; signing requires existing upload-key secrets.
+
+
+## Build 009 — 1.4.5
+- Fixed startup crash: initialize gameplay constants before the state variables that use them.
+- Added CI checks for inline game JavaScript syntax and constant initialization order.
+- Camera and speed tuning from Build 008 are retained.
