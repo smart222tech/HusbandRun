@@ -1,3 +1,3 @@
 # Development status
 
-Build 008 / 1.4.4: camera and speed tuning committed. Local storage keys unchanged. CI verification pending; see BUILD_REPORT.md.
+Build 009 / 1.4.5: fixed the startup `ReferenceError` by moving `CAMERA_ZOOM`, `START_SPEED`, `MAX_SPEED`, and `SPEED_ACCEL` before the state declaration that initializes `speed`. Added CI checks for JavaScript syntax and constant initialization order. GitHub Actions and real-device smoke test are pending; do not upload until both are verified.
