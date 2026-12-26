@@ -56,3 +56,8 @@ This roadmap is a planning document. Feature completion and build status must be
 
 ## Build 008 follow-up
 Camera zoom 0.88 and slower acceleration implemented; validate on device. Next: obstacle readability and tutorial hints.
+
+
+## Build 009 follow-up
+- Startup crash fixed by correcting constant initialization order; CI regression checks added.
+- Validate the release AAB on a physical Android device before any Play testing rollout.
