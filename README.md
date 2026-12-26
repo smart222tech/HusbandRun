@@ -41,3 +41,6 @@ A colorful anime/chibi comedy runner for Android by PVUL.
 2. Capture real screenshots from a tested build.
 3. Audit SDKs, permissions, and network behavior; then finalize privacy policy and Data safety declarations.
 4. Prepare a release-signed AAB using protected signing secrets or Play App Signing.
+
+## Build 008 — 1.4.4
+Camera zoom 0.88; starting speed 250, acceleration 2.5/s, maximum 390. Android versionCode 8. See Actions for signed AAB; signing requires existing upload-key secrets.
