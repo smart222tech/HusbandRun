@@ -1,5 +1,10 @@
 # Changelog
 
+## Build 007 — 1.4.3
+- Preserve collected coins and best combo when restarting or returning to the menu during a run.
+- Reuse the same reward accounting on game over to avoid double counting after a continue.
+
+
 ## 2026-12-23
 - Added product roadmap and iteration definition-of-done.
 - Added German, Russian, and English Google Play listing drafts.
