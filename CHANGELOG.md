@@ -19,3 +19,7 @@
 
 ## Gameplay update
 - Added automatic pause when the app is sent to the background or the page is hidden, preventing the runner from continuing while the player switches apps.
+
+## Build 008 — 1.4.4
+- Widen camera view (0.88 zoom), reduce starting speed to 250, and smooth acceleration to 2.5/s (cap 390).
+- Preserve existing local storage and reward accounting.
