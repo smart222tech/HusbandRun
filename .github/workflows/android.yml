@@ -15,6 +15,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate game JavaScript startup
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("app/src/main/assets/index.html").read_text(encoding="utf-8")
+          start = html.index("<script>") + len("<script>")
+          end = html.index("</script>", start)
+          script = html[start:end]
+          constants = script.index("const CAMERA_ZOOM=0.88,START_SPEED=250,MAX_SPEED=390,SPEED_ACCEL=2.5;")
+          speed_init = script.index("speed=START_SPEED")
+          assert constants < speed_init, "START_SPEED must be declared before speed initialization"
+          Path("$RUNNER_TEMP/husbandrun-game.js").write_text(script, encoding="utf-8")
+          PY
+          node --check "$RUNNER_TEMP/husbandrun-game.js"
+
       - name: Set up Java 17
         uses: actions/setup-java@v4
         with:
