@@ -19,8 +19,8 @@ A colorful anime/chibi comedy runner for Android by PVUL.
 
 ## Android configuration
 - Application ID: `com.pvul.husbandrun`
-- Version name: `1.4.5`
-- Version code: `9`
+- Version name: `1.4.6`
+- Version code: `10`
 - minSdk: 24
 - targetSdk: 36
 - compileSdk: 36
@@ -50,3 +50,11 @@ Camera zoom 0.88; starting speed 250, acceleration 2.5/s, maximum 390. Android v
 - Fixed startup crash: initialize gameplay constants before the state variables that use them.
 - Added CI checks for inline game JavaScript syntax and constant initialization order.
 - Camera and speed tuning from Build 008 are retained.
+
+
+## Build 010 — 1.4.6
+- Widen camera view from 0.88 to 0.70 (approximately 20% additional zoom-out relative to Build 009).
+- Increase obstacle icons and add large, high-contrast localized name/action labels.
+- Increase reaction windows with a slower initial speed (210), lower acceleration (2.0/s), a 350 speed cap, and wider obstacle spawn spacing.
+- Redraw the runner's alternating arm and leg cycle; add exaggerated slap reaction with enlarged head, bulging eyes, shocked mouth, and comic impact rays.
+- Preserve all local storage keys and existing progression systems.

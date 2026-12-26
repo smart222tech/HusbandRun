@@ -61,3 +61,9 @@ Camera zoom 0.88 and slower acceleration implemented; validate on device. Next: 
 ## Build 009 follow-up
 - Startup crash fixed by correcting constant initialization order; CI regression checks added.
 - Validate the release AAB on a physical Android device before any Play testing rollout.
+
+
+## Build 010 follow-up
+- Implemented wider camera framing, larger obstacle art, readable localized labels and action prompts, slower opening pace, and wider spawn spacing.
+- Reworked runner limb animation and added a strong slap facial reaction.
+- Remaining acceptance: inspect on physical device at portrait and landscape sizes; tune label placement and obstacle reaction time from real play feedback.

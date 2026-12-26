@@ -30,3 +30,12 @@
 - Move camera and speed constants before dependent state initialization.
 - Add CI validation for the embedded game script syntax and startup constant ordering.
 - Preserve Build 008 camera, speed, gameplay, and local progress behavior.
+
+
+## Build 010 — 1.4.6
+- Further zoom out the camera to 0.70 and enlarge obstacle artwork.
+- Add prominent localized object names and clear action prompts: jump, keep running, or collect.
+- Slow the opening pace (210 start speed, 2.0/s acceleration, 350 cap) and space obstacles farther apart for readable reaction time.
+- Rework running animation with alternating arm/leg motion and clearer foot placement.
+- Add a comic slap reaction: head squash/stretch enlargement, wide eyes, shocked mouth, and animated impact rays.
+- Preserve existing local save keys, player selections, rewards, and progression.

@@ -8,8 +8,8 @@ android {
         applicationId = "com.pvul.husbandrun"
         minSdk = 24
         targetSdk = 36
-        versionCode = 9
-        versionName = "1.4.5"
+        versionCode = 10
+        versionName = "1.4.6"
     }
 
     signingConfigs {

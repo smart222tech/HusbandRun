@@ -25,8 +25,10 @@ jobs:
           start = html.index("<script>") + len("<script>")
           end = html.index("</script>", start)
           script = html[start:end]
-          constants = script.index("const CAMERA_ZOOM=0.88,START_SPEED=250,MAX_SPEED=390,SPEED_ACCEL=2.5;")
+          constants = script.index("const CAMERA_ZOOM=0.70,START_SPEED=210,MAX_SPEED=350,SPEED_ACCEL=2.0;")
           speed_init = script.index("speed=START_SPEED")
+          assert "JUMP!" in script and "KEEP RUNNING!" in script, "Obstacle action prompts are missing"
+          assert "function drawHusband()" in script and "function drawObjects()" in script, "Required render functions are missing"
           assert constants < speed_init, "START_SPEED must be declared before speed initialization"
           Path(os.environ["RUNNER_TEMP"], "husbandrun-game.js").write_text(script, encoding="utf-8")
           PY
