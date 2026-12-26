@@ -53,3 +53,6 @@ A colorful anime/chibi comedy endless-runner for Android. The player controls th
 
 ## Current status
 This roadmap is a planning document. Feature completion and build status must be verified against the current source and CI runs before being marked complete.
+
+## Build 008 follow-up
+Camera zoom 0.88 and slower acceleration implemented; validate on device. Next: obstacle readability and tutorial hints.
