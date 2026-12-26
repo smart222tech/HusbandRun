@@ -20,6 +20,7 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
+          import os
           html = Path("app/src/main/assets/index.html").read_text(encoding="utf-8")
           start = html.index("<script>") + len("<script>")
           end = html.index("</script>", start)
@@ -27,7 +28,7 @@ jobs:
           constants = script.index("const CAMERA_ZOOM=0.88,START_SPEED=250,MAX_SPEED=390,SPEED_ACCEL=2.5;")
           speed_init = script.index("speed=START_SPEED")
           assert constants < speed_init, "START_SPEED must be declared before speed initialization"
-          Path("$RUNNER_TEMP/husbandrun-game.js").write_text(script, encoding="utf-8")
+          Path(os.environ["RUNNER_TEMP"], "husbandrun-game.js").write_text(script, encoding="utf-8")
           PY
           node --check "$RUNNER_TEMP/husbandrun-game.js"
 
