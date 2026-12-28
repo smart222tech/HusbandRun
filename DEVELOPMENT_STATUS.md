@@ -1,6 +1,9 @@
 # Development status
 
-## Build 012 — 1.4.8 (versionCode 12)
+## Build 013 — 1.4.9 (versionCode 13)
+Soft Giggle is now the sound for a successful airborne dodge of a bad obstacle. Playback volume is reduced to 0.58. Other SFX and music mappings are unchanged.
+
+## Previous build 012 — 1.4.8 (versionCode 12)
 Offline sound-effect integration has been committed to source.
 
 - Local CC0 MP3 routing added for jump, landing, collision, slap, glass break, coin, and bonus events.
@@ -11,7 +14,7 @@ Offline sound-effect integration has been committed to source.
 
 ## Verification
 - GitHub Actions build: pending.
-- Hugging Face audio downloads and checksum validation: pending.
+- Hugging Face audio downloads and checksum validation: pending. SFXMint Soft Giggle MP3 signature/size validation: pending.
 - APK artifact: pending.
 - Physical-device audio check: pending.
 - Airplane-mode/offline check: pending.
