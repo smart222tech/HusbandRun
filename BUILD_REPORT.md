@@ -1,4 +1,15 @@
-# Build report — Build 014
+# Build report — Build 015
+
+- Version: 1.5.1 (versionCode 15).
+- Scope: visual polish, camera framing, obstacle readability and more deliberate pacing.
+- Reduced camera zoom, slowed the speed curve and increased minimum obstacle spacing.
+- Added approach indicators with localized action prompts and estimated time-to-contact.
+- Improved HUD contrast, background depth and running motion trails.
+- Build 015 CI and physical-device QA: pending.
+
+---
+
+# Previous build report — Build 014
 
 - Version: 1.5.0 (versionCode 14).
 - Target: Husband, Run! Android app (`com.pvul.husbandrun`).

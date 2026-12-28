@@ -1,21 +1,23 @@
 # Development status
 
+## Build 015 — 1.5.1 (versionCode 15)
+Visual polish and readable pacing are implemented in source.
+
+- Camera zoom reduced from 0.70 to 0.64 for a wider playfield.
+- Speed progression reduced and capped at 320 world units per second.
+- Minimum obstacle spacing increased; the warning cue now appears before the collision line with an action prompt and estimated time-to-contact.
+- HUD contrast, background depth and running motion accents improved.
+- Build 014 music replacement is preserved.
+
 ## Build 014 — 1.5.0 (versionCode 14)
-Full background-music replacement is implemented in source.
+- Five CC0 OGG tracks, including a separate menu theme and four gameplay tracks.
+- Independent persistent music and SFX volume controls.
+- Hugging Face audio download, JavaScript validation, APK and AAB all passed in GitHub Actions run 147.
+- Physical-device listening and volume persistence QA remain pending.
+- Soft Giggle dodge effect still streams from SFXMint and requires internet access.
 
-- Five CC0 OGG tracks are configured: one menu theme and four selectable gameplay tracks.
-- Music is loaded from local Android assets; no runtime network connection is required for background music.
-- Independent music and SFX volume sliders persist their values locally.
-- Existing custom music import, sound effects, gameplay and progression are preserved.
-- The Soft Giggle dodge effect remains streamed from SFXMint and currently requires internet access.
-
-## Verification
-- Source changes: committed in `0343b423e2016d08ef177fcaa031d7e09b6fe982`.
-- Hugging Face audio downloads and OGG signature/size checks: passed in GitHub Actions run 147.
-- JavaScript syntax/startup validation: passed in GitHub Actions run 147.
-- Android debug APK and release AAB: built and uploaded successfully in GitHub Actions run 147.
-- Physical-device audio quality and loop check: pending.
-- Volume slider persistence and custom music regression: pending.
-- Full offline audio check: pending (Soft Giggle is still remote).
-
-Do not describe Build 014 as verified or ready to install until GitHub Actions succeeds and both expected artifacts are confirmed. Device listening is still required.
+## Build 015 verification
+- JavaScript syntax/startup validation: pending.
+- Android debug APK and release AAB: pending.
+- Physical-device visual/readability and pacing QA: pending.
+- Check music playback and volume controls have not regressed.

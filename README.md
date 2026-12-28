@@ -14,11 +14,17 @@ A colorful anime/chibi comedy endless-runner for Android by PVUL.
 
 ## Android configuration
 - Application ID: `com.pvul.husbandrun`
-- Version name: `1.5.0`
-- Version code: `14`
+- Version name: `1.5.1`
+- Version code: `15`
 - minSdk: 24
 - targetSdk: 36
 - compileSdk: 36
+
+## Build 015 — 1.5.1 — Visual polish and readable pacing
+- Reduced camera zoom and adjusted the speed curve for a more readable run.
+- Increased obstacle spacing and added an always-on approach cue with action and estimated time-to-contact.
+- Improved HUD contrast, background depth and character motion accents.
+- Preserved the music system and existing gameplay progression.
 
 ## Build 014 — 1.5.0 — Full music replacement
 - Replaced all ten procedurally synthesized background-music loops with five real, locally bundled OGG compositions from Hugging Face.

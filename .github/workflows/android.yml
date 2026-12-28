@@ -70,10 +70,12 @@ jobs:
           start = html.index("<script>") + len("<script>")
           end = html.index("</script>", start)
           script = html[start:end]
-          constants = script.index("const CAMERA_ZOOM=0.70,START_SPEED=210,MAX_SPEED=350,SPEED_ACCEL=2.0;")
+          constants = script.index("const CAMERA_ZOOM=0.64,START_SPEED=210,MAX_SPEED=320,SPEED_ACCEL=1.55;")
           speed_init = script.index("speed=START_SPEED")
           assert "JUMP!" in script and "KEEP RUNNING!" in script, "Obstacle action prompts are missing"
           assert "function drawHusband()" in script and "function drawObjects()" in script, "Required render functions are missing"
+          assert "function drawApproachIndicator(o,instruction)" in script, "Early obstacle warning cues are missing"
+          assert "const CAMERA_ZOOM=0.64" in script and "MAX_SPEED=320" in script, "Readable camera/speed tuning is missing"
           assert "function playRealSfx(kind)" in script and "audio/\'" in script, "Offline SFX playback mapping is missing"
           assert "dodge:'https://sfxmint.com/dl/growth-7fa9eb1049a8366a768b6790-part-1-v2.mp3'" in script, "Soft giggle dodge URL mapping is missing"
           assert "const MUSIC_TRACKS=[" in script and "function startMenuMusic()" in script, "Bundled music catalogue is missing"

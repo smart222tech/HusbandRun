@@ -1,5 +1,12 @@
 # Changelog
 
+## Build 015 — 1.5.1 — Visual polish and readable pacing
+- Reduced camera zoom and slowed the speed progression.
+- Increased minimum obstacle spacing and added action/time-to-contact warning cues.
+- Improved HUD contrast, floor depth, background clouds and running motion trails.
+- Bumped Android version to 1.5.1 (versionCode 15).
+
+
 ## Build 014 — 1.5.0 — Full music replacement
 - Replaced the ten procedural background-music patterns with five CC0 OGG compositions from Hugging Face.
 - Added a separate menu theme and four selectable gameplay tracks.

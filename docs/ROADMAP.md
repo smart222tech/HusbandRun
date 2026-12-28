@@ -11,7 +11,7 @@ A polished anime/chibi comedy endless-runner for Android. The player controls th
 - Keep privacy disclosures aligned with actual SDKs, permissions, analytics, ads and network behavior.
 - Work in controlled build cycles; preserve stable mechanics and verify every change.
 
-## Current milestone — Build 014 / 1.5.0 Audio overhaul
+## Completed milestone — Build 014 / 1.5.0 Audio overhaul
 - [x] Replace all procedural background music with real CC0 Hugging Face compositions.
 - [x] Add a dedicated menu theme and four selectable gameplay tracks.
 - [x] Bundle music locally for offline playback.
@@ -20,13 +20,13 @@ A polished anime/chibi comedy endless-runner for Android. The player controls th
 - [ ] Listen to every track and verify seamless looping on a physical Android device.
 - [ ] Verify custom music import, volume persistence and airplane-mode playback.
 
-## Next milestone — Build 015 / Visual polish
+## Current milestone — Build 015 / 1.5.1 Visual polish
 - [ ] Unify character, obstacle, environment and effect styling.
-- [ ] Improve background depth and parallax so the playfield feels less flat.
+- [x] Improve background depth with animated cloud layers and floor shading.
 - [ ] Improve impact, jump, landing and dodge animation timing.
-- [ ] Refine HUD hierarchy, typography, spacing and small-screen layout.
-- [ ] Add clearer anticipation cues for incoming obstacles without making the game unfair.
-- [ ] Verify the game remains readable at common Android resolutions and aspect ratios.
+- [x] Improve HUD contrast, hierarchy and responsive typography.
+- [x] Add obstacle approach cues with action prompts and estimated time-to-contact.
+- [ ] Verify the game remains readable at common Android resolutions and aspect ratios on physical devices.
 
 ## Next milestone — Build 016 / Gameplay feel and feedback
 - [ ] Tune obstacle spacing and reaction windows against measured play sessions.
