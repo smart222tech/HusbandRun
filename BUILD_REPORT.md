@@ -6,7 +6,10 @@
 - Added a dedicated menu theme and four selectable gameplay tracks from the Hugging Face Purple Maple game-BGM dataset.
 - Added local OGG playback and retained custom music import.
 - Preserved gameplay mechanics, existing SFX mappings, music/effects toggles and progress persistence.
-- CI, APK/AAB artifacts and physical-device QA: pending.
+- CI: passed (GitHub Actions run 147).
+- Debug APK artifact: `HusbandRun-debug-apk`, 6,285,300 bytes.
+- Release AAB artifact: `HusbandRun-release-aab`, 6,101,144 bytes.
+- Physical-device audio QA: pending.
 
 ## Selected CC0 background music
 | Game context | Bundled file | Dataset track |

@@ -16,7 +16,7 @@ A polished anime/chibi comedy endless-runner for Android. The player controls th
 - [x] Add a dedicated menu theme and four selectable gameplay tracks.
 - [x] Bundle music locally for offline playback.
 - [x] Add independent persistent music and SFX volume sliders.
-- [ ] Verify CI downloads, JavaScript checks, APK and AAB.
+- [x] Verify CI downloads, JavaScript checks, APK and AAB (run 147 succeeded).
 - [ ] Listen to every track and verify seamless looping on a physical Android device.
 - [ ] Verify custom music import, volume persistence and airplane-mode playback.
 

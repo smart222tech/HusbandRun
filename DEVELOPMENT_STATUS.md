@@ -10,10 +10,10 @@ Full background-music replacement is implemented in source.
 - The Soft Giggle dodge effect remains streamed from SFXMint and currently requires internet access.
 
 ## Verification
-- Source changes: prepared for CI.
-- Hugging Face audio downloads and OGG signature/size checks: pending.
-- JavaScript syntax/startup validation: pending.
-- Android debug APK and release AAB: pending.
+- Source changes: committed in `0343b423e2016d08ef177fcaa031d7e09b6fe982`.
+- Hugging Face audio downloads and OGG signature/size checks: passed in GitHub Actions run 147.
+- JavaScript syntax/startup validation: passed in GitHub Actions run 147.
+- Android debug APK and release AAB: built and uploaded successfully in GitHub Actions run 147.
 - Physical-device audio quality and loop check: pending.
 - Volume slider persistence and custom music regression: pending.
 - Full offline audio check: pending (Soft Giggle is still remote).
