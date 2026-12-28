@@ -15,6 +15,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Download CC0 SFXMint audio for offline APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          AUDIO_DIR="app/src/main/assets/audio"
+          mkdir -p "$AUDIO_DIR"
+          declare -A SOUNDS=(
+            [jump]="https://sfxmint.com/dl/retro-game-jump-01.mp3"
+            [land]="https://sfxmint.com/dl/impact-thud-65.mp3"
+            [hit]="https://sfxmint.com/dl/impact-punch-67.mp3"
+            [punch]="https://sfxmint.com/dl/impact-punch-67.mp3"
+            [coin]="https://sfxmint.com/dl/retro-game-coin-52.mp3"
+            [win]="https://sfxmint.com/dl/feedback-level-up-71.mp3"
+            [glass]="https://sfxmint.com/dl/glass-shatter-47.mp3"
+          )
+          for sound in "${!SOUNDS[@]}"; do
+            curl --fail --location --silent --show-error --retry 3 --connect-timeout 15 --max-time 90 "${SOUNDS[$sound]}" -o "$AUDIO_DIR/$sound.mp3"
+            test "$(stat -c%s "$AUDIO_DIR/$sound.mp3")" -gt 1024
+            file "$AUDIO_DIR/$sound.mp3" | grep -qi 'MPEG'
+          done
+          echo "Bundled $(find "$AUDIO_DIR" -type f -name '*.mp3' | wc -l) local MP3 files."
       - name: Validate game JavaScript startup
         shell: bash
         run: |
@@ -29,6 +50,7 @@ jobs:
           speed_init = script.index("speed=START_SPEED")
           assert "JUMP!" in script and "KEEP RUNNING!" in script, "Obstacle action prompts are missing"
           assert "function drawHusband()" in script and "function drawObjects()" in script, "Required render functions are missing"
+          assert "function playRealSfx(kind)" in script and "audio/\'" in script, "Offline SFX playback mapping is missing"
           assert constants < speed_init, "START_SPEED must be declared before speed initialization"
           Path(os.environ["RUNNER_TEMP"], "husbandrun-game.js").write_text(script, encoding="utf-8")
           PY
