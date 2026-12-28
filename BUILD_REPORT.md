@@ -1,4 +1,15 @@
-# Build report — Build 012
+# Build report — Build 013
+
+- Version: 1.4.9 (versionCode 13).
+- Target: Husband, Run! Android app (`com.pvul.husbandrun`).
+- Scope: use Soft Giggle only when successfully clearing a bad obstacle while airborne; retain other gameplay and audio mappings.
+- Added `soft-giggle.mp3` from SFXMint Soft Giggle, CC0 1.0; playback volume is 0.58.
+- CI downloads the MP3 directly from SFXMint, checks file size and MPEG signature, and packages it locally for offline playback.
+- CI, APK artifact and device audio QA: pending.
+
+---
+
+# Previous build report — Build 012
 
 - Version: 1.4.8 (versionCode 12).
 - Target: Husband, Run! Android app (`com.pvul.husbandrun`).
