@@ -5,7 +5,10 @@
 - Reduced camera zoom, slowed the speed curve and increased minimum obstacle spacing.
 - Added approach indicators with localized action prompts and estimated time-to-contact.
 - Improved HUD contrast, background depth and running motion trails.
-- Build 015 CI and physical-device QA: pending.
+- CI: passed in GitHub Actions run 150.
+- Debug APK artifact: `HusbandRun-debug-apk`, 6,285,928 bytes.
+- Release AAB artifact: `HusbandRun-release-aab`, 6,101,648 bytes.
+- Physical-device visual/readability and pacing QA: pending.
 
 ---
 

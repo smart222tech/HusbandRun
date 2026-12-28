@@ -17,7 +17,10 @@ Visual polish and readable pacing are implemented in source.
 - Soft Giggle dodge effect still streams from SFXMint and requires internet access.
 
 ## Build 015 verification
-- JavaScript syntax/startup validation: pending.
-- Android debug APK and release AAB: pending.
+- CI workflow run: 150 — success.
+- Debug APK artifact: `HusbandRun-debug-apk`, 6,285,928 bytes.
+- Release AAB artifact: `HusbandRun-release-aab`, 6,101,648 bytes.
+- JavaScript syntax/startup validation: passed in GitHub Actions run 150.
+- Android debug APK and release AAB: built and uploaded in GitHub Actions run 150.
 - Physical-device visual/readability and pacing QA: pending.
 - Check music playback and volume controls have not regressed.
