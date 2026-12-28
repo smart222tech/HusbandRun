@@ -11,8 +11,9 @@ A colorful anime/chibi comedy endless-runner for Android. The player controls th
 - Keep privacy disclosures aligned with actual SDKs, permissions, analytics, ads, and network behavior.
 
 ## Current milestone — 1.4.8 audio integration
-- [x] Add real CC0 MP3 files for jump, land, impact, slap, coin, and bonus cues.
+- [x] Select CC0 MP3s for jump, land, impact, slap, glass break, coin, and bonus cues from the Hugging Face dataset.
 - [x] Bundle audio assets into the Android APK during CI, not via runtime streaming.
+- [x] Verify downloaded files against dataset SHA-256 hashes.
 - [x] Preserve EFFECTS ON/OFF and existing music/custom music controls.
 - [x] Keep synthesized fallback for unmapped effects.
 - [ ] Verify successful CI build and APK artifact.
