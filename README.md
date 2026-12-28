@@ -4,7 +4,7 @@ A colorful anime/chibi comedy runner for Android by PVUL.
 
 ## Repository map
 - `app/src/main/assets/index.html` — HTML5 Canvas game, UI, animation, gameplay, and sound routing.
-- `app/src/main/assets/audio/` — CC0 SFXMint MP3 effects bundled into the Android app for offline playback during CI builds.
+- `app/src/main/assets/audio/` — CC0 MP3 effects bundled into the Android app for offline playback during CI builds.
 - `app/src/main/java/com/pvul/husbandrun/MainActivity.kt` — Android WebView host.
 - `app/build.gradle.kts` — application ID, SDK levels, and version.
 - `docs/ROADMAP.md` — product roadmap and acceptance criteria.
@@ -19,33 +19,32 @@ A colorful anime/chibi comedy runner for Android by PVUL.
 - targetSdk: 36
 - compileSdk: 36
 
-## Build 011 — 1.4.7
-- Previous baseline: gameplay readability, animation, and progression preservation.
-
 ## Build 012 — 1.4.8 — Offline sound effects
-- Replaces synthesized effects with locally bundled CC0 SFXMint MP3s for jump, landing, collisions, the wife's slap, coins, and bonuses.
-- The build workflow downloads and validates the MP3 files before packaging them into the APK assets.
+- Uses real CC0 MP3 assets from the Hugging Face dataset `flreey/sfxmint-cc0-sound-effects`.
+- Adds dedicated sounds for jump, landing, collisions, the wife's slap, coins, glass break, and bonuses.
+- The CI workflow downloads the sample MP3s from Hugging Face, verifies each SHA-256 checksum, and packages them into the APK assets.
 - Runtime sound playback uses local relative paths only; no network request is made by the game for sound effects.
 - Preserves the existing EFFECTS ON/OFF preference and all music controls/custom music behavior.
-- Keeps the existing Web Audio synthesis as a fallback for sound events without a mapped MP3.
-- Sound effects remain subject to the existing saved SFX toggle.
+- Keeps the existing Web Audio synthesis as fallback for sound events without a mapped MP3.
+
+## Selected audio mapping
+| Game event | Local file | Hugging Face sample |
+|---|---|---|
+| Jump | `jump.mp3` | `retro-game-jump-01.mp3` |
+| Landing | `land.mp3` | `skateboard-roll-and-landing-01.mp3` |
+| Collision | `hit.mp3` | `retro-game-hit-02.mp3` |
+| Wife slap | `slap.mp3` | `impact-slam-35.mp3` |
+| Beer/glass break | `glass.mp3` | `glass-shatter-01.mp3` |
+| Coin pickup | `coin.mp3` | `ready-coin-04.mp3` |
+| Bonus/shield/success | `powerup.mp3` | `retro-game-power-up-31.mp3` |
+
+Dataset: https://huggingface.co/datasets/flreey/sfxmint-cc0-sound-effects
+Dataset license: CC0 1.0, as declared by the dataset.
 
 ## Build and verification
 - GitHub Actions workflow: `.github/workflows/android.yml`.
-- The CI workflow checks the embedded JavaScript, downloads the CC0 MP3 assets, builds the debug APK, and uploads the APK artifact.
-- A successful workflow run is required before calling the APK ready. Physical-device listening and gameplay checks remain a separate QA step.
-
-## Sound sources and licensing
-All selected sounds are published by SFXMint under CC0 1.0, according to the source pages. Attribution is not required.
-- Jump: `retro-game-jump-01.mp3`
-- Landing: `impact-thud-65.mp3`
-- Collision: `impact-punch-67.mp3`
-- Wife slap: `impact-punch-67.mp3`
-- Coin: `retro-game-coin-52.mp3`
-- Bonus: `feedback-level-up-71.mp3`
-- Glass/bottle collision: `glass-shatter-47.mp3`
-
-Source: https://sfxmint.com/sets/platformer and https://sfxmint.com/sounds/glass-shatter-47
+- CI checks the embedded JavaScript, downloads and verifies all MP3 assets, builds the debug APK, and uploads the APK artifact.
+- A successful workflow run is required before calling the APK ready. Physical-device listening and offline playback remain separate QA steps.
 
 ## Next steps
 1. Verify the Android CI run and download the debug APK artifact.
