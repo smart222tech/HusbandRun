@@ -19,6 +19,6 @@ CC0 does not require attribution; this credit is provided as a courtesy. Do not 
 ## Sound effects
 Source dataset: [SFXMint CC0 Sound Effects](https://huggingface.co/datasets/flreey/sfxmint-cc0-sound-effects), declared CC0-1.0.
 
-The selected local MP3 files for jump, landing, collision, slap, glass break, coin and power-up are downloaded and validated during the Android CI build.
+The selected local MP3 files for jump, landing, collision, slap, glass break, coin, power-up, Soft Giggle, whistle and trumpet fanfare are downloaded and validated during the Android CI build.
 
-The successful-dodge Soft Giggle is sourced from [SFXMint](https://sfxmint.com/sounds/soft-giggle) and is marked CC0 by the source library. In Build 014 it is still streamed from the SFXMint direct MP3 URL, so this one effect requires internet access. Offline bundling is a follow-up task.
+The successful-dodge Soft Giggle is sourced from [SFXMint](https://sfxmint.com/sounds/soft-giggle) and is marked CC0-1.0 in the Hugging Face dataset metadata. It is now bundled locally as `soft-giggle.mp3` and works offline. The whistle and fanfare are also selected from the same CC0 sample set.

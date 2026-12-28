@@ -20,7 +20,7 @@ A polished anime/chibi comedy endless-runner for Android. The player controls th
 - [ ] Listen to every track and verify seamless looping on a physical Android device.
 - [ ] Verify custom music import, volume persistence and airplane-mode playback.
 
-## Current milestone — Build 015 / 1.5.1 Visual polish
+## Completed milestone — Build 015 / 1.5.1 Visual polish
 - [ ] Unify character, obstacle, environment and effect styling.
 - [x] Improve background depth with animated cloud layers and floor shading.
 - [ ] Improve impact, jump, landing and dodge animation timing.
@@ -28,12 +28,12 @@ A polished anime/chibi comedy endless-runner for Android. The player controls th
 - [x] Add obstacle approach cues with action prompts and estimated time-to-contact.
 - [ ] Verify the game remains readable at common Android resolutions and aspect ratios on physical devices.
 
-## Next milestone — Build 016 / Gameplay feel and feedback
+## Current milestone — Build 016 / 1.5.2 Offline SFX and feedback
 - [ ] Tune obstacle spacing and reaction windows against measured play sessions.
 - [ ] Balance speed progression and difficulty ramp.
-- [ ] Add differentiated, non-repetitive feedback for success, failure, bonus and combo events.
+- [x] Add dedicated whistle and fanfare cues for boss warnings and major rewards.
 - [ ] Review collision fairness, double-jump behavior and boss encounter pacing.
-- [ ] Make victory/defeat transitions feel deliberate and satisfying.
+- [x] Add distinct audio feedback to mission completion and boss success; preserve the slap defeat cue.
 
 ## Later milestones
 ### 1.6 — Rewards and progression

@@ -14,11 +14,16 @@ A colorful anime/chibi comedy endless-runner for Android by PVUL.
 
 ## Android configuration
 - Application ID: `com.pvul.husbandrun`
-- Version name: `1.5.1`
-- Version code: `15`
+- Version name: `1.5.2`
+- Version code: `16`
 - minSdk: 24
 - targetSdk: 36
 - compileSdk: 36
+
+## Build 016 — 1.5.2 — Offline SFX and event feedback
+- Bundled Soft Giggle locally from the Hugging Face SFXMint CC0 sample set; no runtime network request is needed for the dodge reaction.
+- Added dedicated whistle and fanfare cues for boss warnings, mission completion and major success events.
+- Verified MP3 assets against published SHA-256 checksums during CI.
 
 ## Build 015 — 1.5.1 — Visual polish and readable pacing
 - Reduced camera zoom and adjusted the speed curve for a more readable run.

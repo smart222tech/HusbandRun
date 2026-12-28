@@ -1,5 +1,12 @@
 # Changelog
 
+## Build 016 — 1.5.2 — Offline SFX and event feedback
+- Bundled Soft Giggle locally from the Hugging Face SFXMint CC0 sample set and verified its SHA-256 checksum.
+- Added a referee whistle for boss arrival and a trumpet fanfare for major success/mission rewards.
+- Removed the runtime SFXMint URL; all built-in game music and effects now play from local assets.
+- Bumped Android version to 1.5.2 (versionCode 16).
+
+
 ## Build 015 — 1.5.1 — Visual polish and readable pacing
 - Reduced camera zoom and slowed the speed progression.
 - Increased minimum obstacle spacing and added action/time-to-contact warning cues.
