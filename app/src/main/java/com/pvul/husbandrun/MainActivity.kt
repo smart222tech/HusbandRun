@@ -1,10 +1,11 @@
 package com.pvul.husbandrun
 
 import android.app.Activity
-import android.graphics.Color
-import android.os.Bundle
 import android.content.Intent
+import android.content.pm.ApplicationInfo
+import android.graphics.Color
 import android.net.Uri
+import android.os.Bundle
 import android.view.View
 import android.webkit.ValueCallback
 import android.webkit.WebChromeClient
@@ -56,7 +57,8 @@ class MainActivity : Activity() {
         web.overScrollMode = View.OVER_SCROLL_NEVER
         setContentView(web)
         if (savedInstanceState == null) {
-            web.loadUrl("file:///android_asset/index.html")
+            val debug = applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE != 0
+            web.loadUrl("file:///android_asset/index.html" + if (debug) "#debug" else "")
         } else {
             web.restoreState(savedInstanceState)
         }
