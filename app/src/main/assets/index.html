@@ -68,8 +68,25 @@ addEventListener('resize',resize);resize();setLanguage(language);
 function ensureAudio(){if(!audio){const AC=window.AudioContext||window.webkitAudioContext;if(AC)audio=new AC()}if(audio&&audio.state==='suspended')audio.resume();return audio}
 function tone(freq,end,dur,type='sine',vol=.12,delay=0){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+delay;o.type=type;o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(Math.max(1,end),t+dur);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur)}
 function noise(dur,vol,filter=900,delay=0){if(!audio)return;const b=audio.createBuffer(1,Math.floor(audio.sampleRate*dur),audio.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);const src=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();src.buffer=b;f.type='lowpass';f.frequency.value=filter;g.gain.setValueAtTime(vol,audio.currentTime+delay);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+delay+dur);src.connect(f).connect(g).connect(audio.destination);src.start(audio.currentTime+delay)}
-function sound(kind){if(!sfxOn)return;
-if(!sfxOn)return;ensureAudio();if(!audio)return;
+const REAL_SFX={
+ jump:'jump.mp3',beerJump:'jump.mp3',trashJump:'land.mp3',
+ land:'land.mp3',beer:'glass.mp3',trash:'hit.mp3',console:'hit.mp3',
+ wife:'punch.mp3',shield:'win.mp3',coin:'coin.mp3',success:'win.mp3',
+ applause:'win.mp3',flower:'win.mp3'
+};
+const realSfxPlayers={};
+function playRealSfx(kind){
+ const file=REAL_SFX[kind];
+ if(!file)return false;
+ const path='audio/'+file;
+ let player=realSfxPlayers[path];
+ if(!player){player=new Audio(path);player.preload='auto';player.volume=(kind==='wife'?0.92:0.72);realSfxPlayers[path]=player}
+ const voice=player.cloneNode();
+ voice.volume=player.volume;
+ voice.play().catch(error=>console.warn('[HusbandRun] SFX playback fallback unavailable:',path,error));
+ return true;
+}
+function sound(kind){if(!sfxOn)return;if(playRealSfx(kind))return;ensureAudio();if(!audio)return;
 if(kind==='jump'){tone(300,620,.12,'triangle',.15);tone(520,780,.1,'sine',.09,.06)}
 if(kind==='land'){tone(105,65,.09,'sine',.12);noise(.09,.07,650)}
 if(kind==='beerJump'){tone(1050,720,.16,'triangle',.11);tone(1450,980,.12,'sine',.08,.06)}
@@ -85,7 +102,10 @@ if(kind==='applause'){for(let i=0;i<9;i++){noise(.07,.12,2600,i*.055);tone(500+M
 if(kind==='flower'){tone(900,1300,.25,'sine',.07);tone(1200,1600,.3,'sine',.05,.12)}
 }
 function itemSound(kind){
-if(!sfxOn||!audio)return;
+if(!sfxOn)return;
+const itemSfx={beer:'glass',console:'hit',sofa:'land',fishing:'win',football:'hit',pizza:'win',trash:'land',dishes:'glass',broom:'land',laundry:'land',sponge:'land',flowers:'win'};
+if(playRealSfx(itemSfx[kind]||''))return;
+if(!audio)return;
 switch(kind){
 case 'beer':noise(.12,.16,4200);tone(920,520,.16,'triangle',.09,.03);break;
 case 'console':tone(180,420,.1,'square',.08);tone(640,980,.12,'square',.055,.08);break;
