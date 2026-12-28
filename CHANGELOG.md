@@ -1,5 +1,12 @@
 # Changelog
 
+## Build 013 — 1.4.9 — Soft dodge reaction
+- Added SFXMint Soft Giggle (CC0 1.0) for successfully clearing a bad obstacle while airborne.
+- Reduced the giggle playback volume to 0.58 for a subtle reaction.
+- Kept the slap, jump, landing, bonus, coin and other sound mappings unchanged.
+- CI downloads and validates the MP3 before packaging it into the APK.
+- Bumped Android version to 1.4.9 (versionCode 13).
+
 ## Build 012 — 1.4.8 — Offline CC0 sound effects
 - Added locally bundled Hugging Face CC0 MP3 effects for jumping, landing, collisions, the wife's slap, glass break, coin pickup, and bonuses.
 - Added a CI download step that retrieves the selected MP3s from the referenced dataset and verifies each file against its published SHA-256 before APK packaging.
