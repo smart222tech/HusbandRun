@@ -40,12 +40,7 @@ jobs:
           download_sfx glass glass-shatter-01.mp3 96354ed06e8861ed62070623b5cbdaac3b755b39d846a982015d25a099b6d8d6
           download_sfx coin ready-coin-04.mp3 dbfe0d4166872880436d7c2c7e84416d1019b8d1c80fd7231716467ba0d43696
           download_sfx powerup retro-game-power-up-31.mp3 3ef254f9e89cd3e47049e3a78cd834e8884643ed74bc23567ac40536c0794600
-          SOFT_GIGGLE_URL="https://sfxmint.com/dl/growth-7fa9eb1049a8366a768b6790-part-1-v2.mp3"
-          curl --fail --location --silent --show-error --retry 1 --connect-timeout 10 --max-time 25 "$SOFT_GIGGLE_URL" -o "$AUDIO_DIR/soft-giggle.mp3"
-          test "$(stat -c%s "$AUDIO_DIR/soft-giggle.mp3")" -gt 1024
-          file "$AUDIO_DIR/soft-giggle.mp3" | grep -qi 'MPEG'
-          echo "Verified soft-giggle.mp3 ($(stat -c%s "$AUDIO_DIR/soft-giggle.mp3") bytes; SFXMint CC0 1.0)"
-          sha256sum "$AUDIO_DIR/soft-giggle.mp3"
+          echo "Soft Giggle is streamed from its permanent SFXMint CC0 URL; no build-time download required."
       - name: Validate game JavaScript startup
         shell: bash
         run: |
@@ -61,7 +56,7 @@ jobs:
           assert "JUMP!" in script and "KEEP RUNNING!" in script, "Obstacle action prompts are missing"
           assert "function drawHusband()" in script and "function drawObjects()" in script, "Required render functions are missing"
           assert "function playRealSfx(kind)" in script and "audio/\'" in script, "Offline SFX playback mapping is missing"
-          assert "dodge:'soft-giggle.mp3'" in script, "Soft giggle dodge mapping is missing"
+          assert "dodge:'https://sfxmint.com/dl/growth-7fa9eb1049a8366a768b6790-part-1-v2.mp3'" in script, "Soft giggle dodge URL mapping is missing"
           assert "sound('dodge')" in script, "Successful dodge event must use the soft giggle"
           assert constants < speed_init, "START_SPEED must be declared before speed initialization"
           Path(os.environ["RUNNER_TEMP"], "husbandrun-game.js").write_text(script, encoding="utf-8")
