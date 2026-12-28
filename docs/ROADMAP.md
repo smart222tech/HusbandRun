@@ -10,7 +10,14 @@ A colorful anime/chibi comedy endless-runner for Android. The player controls th
 - Save progress locally and handle app restarts safely.
 - Keep privacy disclosures aligned with actual SDKs, permissions, analytics, ads, and network behavior.
 
-## Current milestone — 1.4.8 audio integration
+## Current milestone — 1.4.9 audio refinement
+- [x] Add SFXMint Soft Giggle (CC0 1.0) to the successful airborne-dodge reaction.
+- [x] Reduce the dodge effect playback volume to 0.58.
+- [x] Keep all other event mappings and music controls unchanged.
+- [ ] Verify CI download, audio validation, and APK build.
+- [ ] Test dodge reaction volume and timing on a physical Android device.
+
+## Previous milestone — 1.4.8 audio integration
 - [x] Select CC0 MP3s for jump, land, impact, slap, glass break, coin, and bonus cues from the Hugging Face dataset.
 - [x] Bundle audio assets into the Android APK during CI, not via runtime streaming.
 - [x] Verify downloaded files against dataset SHA-256 hashes.
