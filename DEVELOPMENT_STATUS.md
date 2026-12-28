@@ -1,23 +1,21 @@
 # Development status
 
-## Build 013 — 1.4.9 (versionCode 13)
-Soft Giggle is now the sound for a successful airborne dodge of a bad obstacle. Playback volume is reduced to 0.58. Other SFX and music mappings are unchanged.
+## Build 014 — 1.5.0 (versionCode 14)
+Full background-music replacement is implemented in source.
 
-## Previous build 012 — 1.4.8 (versionCode 12)
-Offline sound-effect integration has been committed to source.
-
-- Local CC0 MP3 routing added for jump, landing, collision, slap, glass break, coin, and bonus events.
-- Android CI downloads the MP3 files from the Hugging Face dataset and validates their SHA-256 checksums before APK packaging.
-- Runtime paths are local Android asset paths; sound playback does not require internet access.
-- EFFECTS ON/OFF and existing music/custom music code are preserved.
-- Synthesized effects remain available for unmapped events.
+- Five CC0 OGG tracks are configured: one menu theme and four selectable gameplay tracks.
+- Music is loaded from local Android assets; no runtime network connection is required for background music.
+- Independent music and SFX volume sliders persist their values locally.
+- Existing custom music import, sound effects, gameplay and progression are preserved.
+- The Soft Giggle dodge effect remains streamed from SFXMint and currently requires internet access.
 
 ## Verification
-- GitHub Actions build: pending.
-- Hugging Face audio downloads and checksum validation: pending. SFXMint Soft Giggle MP3 signature/size validation: pending.
-- APK artifact: pending.
-- Physical-device audio check: pending.
-- Airplane-mode/offline check: pending.
-- Effects toggle and music regression check: pending.
+- Source changes: prepared for CI.
+- Hugging Face audio downloads and OGG signature/size checks: pending.
+- JavaScript syntax/startup validation: pending.
+- Android debug APK and release AAB: pending.
+- Physical-device audio quality and loop check: pending.
+- Volume slider persistence and custom music regression: pending.
+- Full offline audio check: pending (Soft Giggle is still remote).
 
-Do not describe the build as verified or ready to install until GitHub Actions succeeds and the APK artifact is available. Device listening is still required after installation.
+Do not describe Build 014 as verified or ready to install until GitHub Actions succeeds and both expected artifacts are confirmed. Device listening is still required.

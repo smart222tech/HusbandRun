@@ -1,54 +1,42 @@
 # Husband, Run! (MuzhBegi)
 
-A colorful anime/chibi comedy runner for Android by PVUL.
+A colorful anime/chibi comedy endless-runner for Android by PVUL.
 
 ## Repository map
-- `app/src/main/assets/index.html` — HTML5 Canvas game, UI, animation, gameplay, and sound routing.
-- `app/src/main/assets/audio/` — CC0 MP3 effects bundled into the Android app for offline playback during CI builds.
+- `app/src/main/assets/index.html` — HTML5 Canvas game, UI, animation, gameplay, and audio routing.
+- `app/src/main/assets/audio/` — CC0 MP3 sound effects and OGG background music bundled into the Android app for offline playback during CI builds.
 - `app/src/main/java/com/pvul/husbandrun/MainActivity.kt` — Android WebView host.
 - `app/build.gradle.kts` — application ID, SDK levels, and version.
 - `docs/ROADMAP.md` — product roadmap and acceptance criteria.
-- `.github/workflows/android.yml` — Android debug APK/AAB build and offline sound asset bundling.
+- `.github/workflows/android.yml` — Android debug APK/AAB build and offline audio asset bundling.
+- `AUDIO_CREDITS.md` — music and sound-effect source/licensing notes.
 - `CHANGELOG.md` — repository changes.
 
 ## Android configuration
 - Application ID: `com.pvul.husbandrun`
-- Version name: `1.4.9`
-- Version code: `13`
+- Version name: `1.5.0`
+- Version code: `14`
 - minSdk: 24
 - targetSdk: 36
 - compileSdk: 36
 
-## Build 013 — 1.4.9 — Soft dodge reaction
-- Adds SFXMint Soft Giggle (CC0 1.0) for successful airborne dodges, played at volume 0.58.\n- Uses real CC0 MP3 assets from the Hugging Face dataset `flreey/sfxmint-cc0-sound-effects`.
-- Adds dedicated sounds for jump, landing, collisions, the wife's slap, coins, glass break, and bonuses.
-- The CI workflow downloads the sample MP3s from Hugging Face, verifies each Hugging Face SHA-256 checksum, validates the SFXMint MP3 signature and size, and packages all audio into the APK assets.
-- Runtime sound playback uses local relative paths only; no network request is made by the game for sound effects.
-- Preserves the existing EFFECTS ON/OFF preference and all music controls/custom music behavior.
-- Keeps the existing Web Audio synthesis as fallback for sound events without a mapped MP3.
-
-## Selected audio mapping
-| Game event | Local file | Hugging Face sample |
-|---|---|---|
-| Jump | `jump.mp3` | `retro-game-jump-01.mp3` |
-| Landing | `land.mp3` | `skateboard-roll-and-landing-01.mp3` |
-| Collision | `hit.mp3` | `retro-game-hit-02.mp3` |
-| Wife slap | `slap.mp3` | `impact-slam-35.mp3` |
-| Beer/glass break | `glass.mp3` | `glass-shatter-01.mp3` |
-| Coin pickup | `coin.mp3` | `ready-coin-04.mp3` |
-| Bonus/shield/success | `powerup.mp3` | `retro-game-power-up-31.mp3` |\n| Successful dodge | `soft-giggle.mp3` | SFXMint Soft Giggle (CC0 1.0) |
-
-Dataset: https://huggingface.co/datasets/flreey/sfxmint-cc0-sound-effects
-Dataset license: CC0 1.0, as declared by the dataset.
+## Build 014 — 1.5.0 — Full music replacement
+- Replaced all ten procedurally synthesized background-music loops with five real, locally bundled OGG compositions from Hugging Face.
+- Added a calm menu theme plus four selectable gameplay tracks.
+- Added independent persistent music and SFX volume sliders.
+- Preserved custom music import, track cycling, music/effects toggles, gameplay and existing sound-effect mappings.
+- Background music is loaded from local Android assets; it does not require internet access during play.
+- The selected tracks are CC0 1.0 assets. See `AUDIO_CREDITS.md`.
 
 ## Build and verification
 - GitHub Actions workflow: `.github/workflows/android.yml`.
-- CI checks the embedded JavaScript, downloads and verifies all MP3 assets, builds the debug APK, and uploads the APK artifact.
-- A successful workflow run is required before calling the APK ready. Physical-device listening and offline playback remain separate QA steps.
+- CI validates the JavaScript, downloads the selected CC0 MP3/OGG files from Hugging Face, checks their signatures and sizes, builds the debug APK and release AAB, and uploads artifacts.
+- A successful workflow run is required before calling the APK/AAB ready.
+- Physical-device listening, offline playback, visual quality and gameplay balance remain separate QA steps.
 
 ## Next steps
-1. Verify the Android CI run and download the debug APK artifact.
-2. Install on a physical Android device and listen to every mapped effect with EFFECTS ON and OFF.
-3. Confirm music playback and custom music remain unchanged.
-4. Perform offline playback test with airplane mode enabled.
+1. Install Build 014 and listen to all four gameplay tracks and the menu theme.
+2. Check independent volume sliders and persistence after app restart.
+3. Verify all sound effects with EFFECTS ON/OFF and airplane mode enabled.
+4. Continue the visual polish, obstacle readability, animation and gameplay-balance milestone.
 5. Check release signing and Play Console requirements separately.

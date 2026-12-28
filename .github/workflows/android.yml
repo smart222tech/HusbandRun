@@ -41,6 +41,25 @@ jobs:
           download_sfx coin ready-coin-04.mp3 dbfe0d4166872880436d7c2c7e84416d1019b8d1c80fd7231716467ba0d43696
           download_sfx powerup retro-game-power-up-31.mp3 3ef254f9e89cd3e47049e3a78cd834e8884643ed74bc23567ac40536c0794600
           echo "Soft Giggle is streamed from its permanent SFXMint CC0 URL; no build-time download required."
+          MUSIC_BASE_URL="https://huggingface.co/datasets/AI-Purple-maple/purplemaple-anime-game-bgm/resolve/main"
+          download_music() {
+            local name="$1" source="$2"
+            local target="$AUDIO_DIR/$name"
+            echo "Downloading CC0 music $name"
+            curl --fail --location --silent --show-error --retry 3 --retry-all-errors --connect-timeout 15 --max-time 90 "$MUSIC_BASE_URL/$source?download=true" -o "$target"
+            test "$(stat -c%s "$target")" -gt 100000
+            python3 - "$target" <<'PY'
+          import pathlib, sys
+          p = pathlib.Path(sys.argv[1])
+          assert p.read_bytes()[:4] == b"OggS", f"Invalid OGG file: {p}"
+          print(f"Verified {p.name}: {p.stat().st_size} bytes")
+          PY
+          }
+          download_music pm-23-musicbox-horizon-loop.ogg audio/vn-emotional/pm-23-musicbox-horizon-loop.ogg
+          download_music pm-25-pixel-hero-dash-loop.ogg audio/anime-chiptune/pm-25-pixel-hero-dash-loop.ogg
+          download_music pm-26-dungeon-bit-crawler-loop.ogg audio/anime-chiptune/pm-26-dungeon-bit-crawler-loop.ogg
+          download_music pm-55-sky-island-8bit-loop.ogg audio/anime-chiptune/pm-55-sky-island-8bit-loop.ogg
+          download_music pm-56-cyber-castle-16bit-loop.ogg audio/anime-chiptune/pm-56-cyber-castle-16bit-loop.ogg
       - name: Validate game JavaScript startup
         shell: bash
         run: |
@@ -57,6 +76,10 @@ jobs:
           assert "function drawHusband()" in script and "function drawObjects()" in script, "Required render functions are missing"
           assert "function playRealSfx(kind)" in script and "audio/\'" in script, "Offline SFX playback mapping is missing"
           assert "dodge:'https://sfxmint.com/dl/growth-7fa9eb1049a8366a768b6790-part-1-v2.mp3'" in script, "Soft giggle dodge URL mapping is missing"
+          assert "const MUSIC_TRACKS=[" in script and "function startMenuMusic()" in script, "Bundled music catalogue is missing"
+          assert "MUSIC_TRACKS.length" in script, "Music track cycling is missing"
+          assert "musicVolumeInput.addEventListener" in script and "sfxVolumeInput.addEventListener" in script, "Audio volume controls are missing"
+          assert "musicTimer=setInterval" not in script, "Procedural background music must be removed"
           assert "sound('dodge')" in script, "Successful dodge event must use the soft giggle"
           assert constants < speed_init, "START_SPEED must be declared before speed initialization"
           Path(os.environ["RUNNER_TEMP"], "husbandrun-game.js").write_text(script, encoding="utf-8")

@@ -1,47 +1,38 @@
-# Build report — Build 013
+# Build report — Build 014
 
-- Version: 1.4.9 (versionCode 13).
+- Version: 1.5.0 (versionCode 14).
 - Target: Husband, Run! Android app (`com.pvul.husbandrun`).
-- Scope: use Soft Giggle only when successfully clearing a bad obstacle while airborne; retain other gameplay and audio mappings.
-- Added `soft-giggle.mp3` from SFXMint Soft Giggle, CC0 1.0; playback volume is 0.58.
-- CI downloads the MP3 directly from SFXMint, checks file size and MPEG signature, and packages it locally for offline playback.
-- CI, APK artifact and device audio QA: pending.
+- Scope: replace procedural background music with locally bundled CC0 compositions; add separate persistent music/SFX volume controls.
+- Added a dedicated menu theme and four selectable gameplay tracks from the Hugging Face Purple Maple game-BGM dataset.
+- Added local OGG playback and retained custom music import.
+- Preserved gameplay mechanics, existing SFX mappings, music/effects toggles and progress persistence.
+- CI, APK/AAB artifacts and physical-device QA: pending.
 
----
-
-# Previous build report — Build 012
-
-- Version: 1.4.8 (versionCode 12).
-- Target: Husband, Run! Android app (`com.pvul.husbandrun`).
-- Scope: offline sound-effect integration only; gameplay mechanics and progression are unchanged.
-
-## Selected CC0 Hugging Face sample assets
-| Game event | Bundled file | Source sample |
+## Selected CC0 background music
+| Game context | Bundled file | Dataset track |
 |---|---|---|
-| Jump | `jump.mp3` | `retro-game-jump-01.mp3` |
-| Landing | `land.mp3` | `skateboard-roll-and-landing-01.mp3` |
-| General impact/collision | `hit.mp3` | `retro-game-hit-02.mp3` |
-| Wife slap | `slap.mp3` | `impact-slam-35.mp3` |
-| Beer/glass break | `glass.mp3` | `glass-shatter-01.mp3` |
-| Coin pickup | `coin.mp3` | `ready-coin-04.mp3` |
-| Bonus/success/shield | `powerup.mp3` | `retro-game-power-up-31.mp3` |
+| Menu | `pm-23-musicbox-horizon-loop.ogg` | Musicbox Horizon |
+| Gameplay | `pm-25-pixel-hero-dash-loop.ogg` | Pixel Hero Dash |
+| Gameplay | `pm-26-dungeon-bit-crawler-loop.ogg` | Dungeon Bit Crawler |
+| Gameplay | `pm-55-sky-island-8bit-loop.ogg` | Sky Island 8bit |
+| Gameplay | `pm-56-cyber-castle-16bit-loop.ogg` | Cyber Castle 16bit |
 
-- Dataset: https://huggingface.co/datasets/flreey/sfxmint-cc0-sound-effects
-- Declared license: CC0 1.0.
-- CI downloads the sample files from Hugging Face and verifies each SHA-256 checksum before packaging.
+- Dataset: https://huggingface.co/datasets/AI-Purple-maple/purplemaple-anime-game-bgm
+- Each selected track is marked CC0-1.0 in the dataset metadata.
+- Audio format: 48 kHz stereo OGG Vorbis.
+- Runtime music playback uses local Android assets.
 
-## Compatibility and preservation
-- Existing EFFECTS ON/OFF state and `husbandrun_sfx` localStorage key are preserved.
-- Existing music generation, music toggle, track selection, and custom music selection are not modified.
-- Unmapped sound events retain their existing synthesized Web Audio implementation.
-- No runtime sound URL points to an external host.
+## Audio controls
+- Music volume: 0–100%, stored as `husbandrun_music_volume`.
+- SFX volume: 0–100%, stored as `husbandrun_sfx_volume`.
+- Existing music/effects ON/OFF controls and custom audio import are preserved.
 
-## Test status
-- JavaScript syntax CI: pending.
-- Audio downloads and SHA-256 verification: pending.
-- Android debug APK build: pending.
-- APK artifact upload: pending.
-- Physical-device listening and airplane-mode test: pending.
+## Risks and outstanding QA
+- Soft Giggle still streams from SFXMint and is not yet available offline.
+- Confirm actual audio balance and seamless loop points on a physical Android device.
+- Verify volume settings survive app restart.
+- Verify the custom music import replaces bundled playback and can be disabled/recovered cleanly.
+- Confirm all game events remain audible with the new SFX volume scaling.
 
 ## Release decision
-No install link should be shared until CI completes successfully and the debug APK artifact is confirmed. A successful CI build alone does not replace physical-device audio QA.
+No Build 014 install link should be shared until CI completes successfully and both APK/AAB artifacts are confirmed. A successful CI build does not replace physical-device audio QA.
