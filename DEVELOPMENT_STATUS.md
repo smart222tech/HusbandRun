@@ -1,3 +1,19 @@
 # Development status
 
-Build 010 / 1.4.6 implemented in source. Camera zoom is 0.70; starting speed 210, acceleration 2.0/s, maximum speed 350; obstacle intervals are widened and objects have larger icons plus localized name/action prompts. Runner animation has alternating limbs and a dedicated slap facial reaction. GitHub Actions JavaScript validation and Android build are pending; physical-device visual/gameplay validation is also pending. Do not upload until CI succeeds and the user approves the feel of the build.
+## Build 012 — 1.4.8 (versionCode 12)
+Offline sound-effect integration has been committed to source.
+
+- Local SFXMint MP3 routing added for jump, landing, collision, slap, coin, and bonus events.
+- Android CI downloads the CC0 MP3 files into `app/src/main/assets/audio/` before building the APK.
+- Runtime paths are local asset paths; sound playback does not require internet access.
+- EFFECTS ON/OFF and existing music/custom music code are preserved.
+- Synthesized effects remain available for unmapped events.
+
+## Verification
+- GitHub Actions build: pending.
+- APK artifact: pending.
+- Physical-device audio check: pending.
+- Airplane-mode/offline check: pending.
+- Effects toggle and music regression check: pending.
+
+Do not describe the build as verified or ready to install until GitHub Actions succeeds and the APK artifact is available. Device listening is still required after installation.
