@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Download CC0 Hugging Face sample audio for offline APK
-        timeout-minutes: 5
+        timeout-minutes: 15
         shell: bash
         run: |
           set -euo pipefail
