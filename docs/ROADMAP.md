@@ -6,18 +6,20 @@ A colorful anime/chibi comedy endless-runner for Android. The player controls th
 ## Release principles
 - Do not advertise features that are not implemented in the shipped build.
 - Keep gameplay readable on small screens; prioritize clear silhouettes, slower readable obstacle cues, and accessible touch controls.
-- Preserve offline play for the core run loop where technically possible.
+- Preserve offline play for the core run loop, including locally bundled sound effects.
 - Save progress locally and handle app restarts safely.
-- Keep privacy disclosures aligned with the actual SDKs, permissions, analytics, ads, and network behavior.
+- Keep privacy disclosures aligned with actual SDKs, permissions, analytics, ads, and network behavior.
+
+## Current milestone — 1.4.8 audio integration
+- [x] Add real CC0 MP3 files for jump, land, impact, slap, coin, and bonus cues.
+- [x] Bundle audio assets into the Android APK during CI, not via runtime streaming.
+- [x] Preserve EFFECTS ON/OFF and existing music/custom music controls.
+- [x] Keep synthesized fallback for unmapped effects.
+- [ ] Verify successful CI build and APK artifact.
+- [ ] Test all sound cues with airplane mode enabled on a physical Android device.
+- [ ] Verify effects toggle and background/custom music behavior on device.
 
 ## Planned milestones
-### 1.4 — Core feel and readability
-- Tune obstacle speed and spawn spacing.
-- Improve character run, jump, hit, and recovery animations.
-- Increase obstacle/icon size and visual clarity.
-- Add clear tutorial hints and pause/restart flow.
-- Add audio and haptic settings with safe defaults.
-
 ### 1.5 — World variety
 - Add city, park, and shopping-center themes.
 - Introduce distinct obstacle sets and background parallax.
@@ -47,23 +49,6 @@ A colorful anime/chibi comedy endless-runner for Android. The player controls th
 ## Definition of done for each iteration
 1. Code changes committed with a clear message.
 2. Build/test result recorded; never claim a build passed unless CI confirms it.
-3. Screenshots captured from the actual build for store use.
-4. Changelog updated.
+3. Device QA results documented separately from CI.
+4. Changelog and development status updated.
 5. Next iteration risks and priorities documented.
-
-## Current status
-This roadmap is a planning document. Feature completion and build status must be verified against the current source and CI runs before being marked complete.
-
-## Build 008 follow-up
-Camera zoom 0.88 and slower acceleration implemented; validate on device. Next: obstacle readability and tutorial hints.
-
-
-## Build 009 follow-up
-- Startup crash fixed by correcting constant initialization order; CI regression checks added.
-- Validate the release AAB on a physical Android device before any Play testing rollout.
-
-
-## Build 010 follow-up
-- Implemented wider camera framing, larger obstacle art, readable localized labels and action prompts, slower opening pace, and wider spawn spacing.
-- Reworked runner limb animation and added a strong slap facial reaction.
-- Remaining acceptance: inspect on physical device at portrait and landscape sizes; tune label placement and obstacle reaction time from real play feedback.
