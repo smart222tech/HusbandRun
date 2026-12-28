@@ -6,7 +6,10 @@
 - Soft Giggle is bundled locally from the Hugging Face SFXMint CC0 sample set.
 - Added dedicated whistle and fanfare sounds for boss arrival and major rewards.
 - The built-in music and SFX catalogue is local; no runtime network request is needed for game audio.
-- CI, APK/AAB artifacts and physical-device QA: pending.
+- CI: passed in GitHub Actions run 152.
+- Debug APK artifact: `HusbandRun-debug-apk`, 6,381,360 bytes.
+- Release AAB artifact: `HusbandRun-release-aab`, 6,197,678 bytes.
+- Physical-device audio QA: pending.
 
 ## Added CC0 sound effects
 | Event | Local file | Source sample |
@@ -19,7 +22,7 @@ Dataset: https://huggingface.co/datasets/flreey/sfxmint-cc0-sound-effects
 All selected files are marked CC0-1.0 in the dataset metadata. CI verifies their published SHA-256 checksums.
 
 ## Verification
-- JavaScript syntax/startup validation: pending.
-- Hugging Face MP3 downloads and SHA-256 validation: pending.
-- Android debug APK and release AAB: pending.
+- JavaScript syntax/startup validation: passed in GitHub Actions run 152.
+- Hugging Face MP3 downloads and SHA-256 validation: passed in GitHub Actions run 152.
+- Android debug APK and release AAB: built and uploaded successfully.
 - Offline audio playback and event-volume check on physical Android device: pending.

@@ -7,7 +7,10 @@ Offline sound effects and event feedback are implemented in source.
 - Removed the direct SFXMint runtime URL; built-in audio playback no longer needs a network connection.
 - Added a referee whistle for boss arrival and a trumpet fanfare for major success and mission completion.
 - CI verifies all selected MP3 files against SHA-256 checksums.
-- Build 016 CI, APK/AAB and physical-device audio QA: pending.
+- GitHub Actions run 152: success.
+- Debug APK artifact: `HusbandRun-debug-apk`, 6,381,360 bytes.
+- Release AAB artifact: `HusbandRun-release-aab`, 6,197,678 bytes.
+- Physical-device audio QA: pending.
 
 ## Build 015 — 1.5.1 (versionCode 15)
 - Camera zoom reduced from 0.70 to 0.64 for a wider playfield.

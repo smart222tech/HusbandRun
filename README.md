@@ -40,6 +40,7 @@ A colorful anime/chibi comedy endless-runner for Android by PVUL.
 - The selected tracks are CC0 1.0 assets. See `AUDIO_CREDITS.md`.
 
 ## Build and verification
+- Build 016 / version 1.5.2 passed GitHub Actions run 152; debug APK and release AAB artifacts were uploaded.
 - Build 015 / version 1.5.1 passed GitHub Actions run 150; both debug APK and release AAB artifacts were uploaded.
 - GitHub Actions workflow: `.github/workflows/android.yml`.
 - CI validates the JavaScript, downloads the selected CC0 MP3/OGG files from Hugging Face, checks their signatures and sizes, builds the debug APK and release AAB, and uploads artifacts.
