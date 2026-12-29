@@ -48,8 +48,8 @@ A colorful anime/chibi comedy endless-runner for Android by PVUL.
 - Physical-device listening, offline playback, visual quality and gameplay balance remain separate QA steps.
 
 ## Next steps
-1. Install Build 014 and listen to all four gameplay tracks and the menu theme.
+1. Install the latest successful Build 016 APK and listen to all four gameplay tracks and the menu theme.
 2. Check independent volume sliders and persistence after app restart.
-3. Verify all sound effects with EFFECTS ON/OFF and airplane mode enabled.
+3. Verify Soft Giggle, whistle and fanfare with EFFECTS ON/OFF and airplane mode enabled.
 4. Continue the visual polish, obstacle readability, animation and gameplay-balance milestone.
 5. Check release signing and Play Console requirements separately.
