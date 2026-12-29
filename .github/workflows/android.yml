@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -177,3 +177,19 @@ jobs:
           path: app/build/outputs/bundle/release/*.aab
           if-no-files-found: error
           retention-days: 30
+
+      - name: Publish APK and AAB to GitHub Releases
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ci-build-${{ github.run_number }}
+          name: Husband, Run! — Android Build ${{ github.run_number }}
+          prerelease: true
+          body: |
+            Automated Android build from commit ${{ github.sha }}.
+            The APK is a debug build. The AAB is signed with the configured Play upload key when the four ANDROID_UPLOAD_* secrets are present; otherwise it is unsigned and for local signing only.
+          files: |
+            app/build/outputs/apk/debug/app-debug.apk
+            app/build/outputs/bundle/release/app-release.aab
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
